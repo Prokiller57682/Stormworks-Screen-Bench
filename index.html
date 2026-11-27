@@ -20,7 +20,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Stormworks Screen Bench</title>
+<title>ScreenBench 8.7.2</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237aa7cc%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%2020h8%22/%3E%3Cpath%20d%3D%22M12%2016.5V20%22/%3E%3Cpath%20d%3D%22M7%2012l3-3%202.5%202.5L17%207%22/%3E%3C/svg%3E">
 <style>
 /* ==================== SECTION 00 | Theme Variables ==================== */
@@ -631,6 +631,64 @@ body canvas#scr.sizing{transition:width .45s cubic-bezier(.22,.8,.24,1),height .
 .tools{display:flex;flex-wrap:wrap;gap:4px}
 .tools .btn{padding:4px 9px;font-size:11px}
 
+/* ==================== SECTION 07b | Build Menu+ ==================== */
+#pane-add .bs-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;border:0;overflow:visible}
+#pane-add .bs-mode button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;border:1px solid var(--line2);border-radius:7px;font-weight:600}
+#pane-add .bs-mode button.on{border-color:var(--accent)}
+.bs-mode i{display:block;width:16px;height:16px;border:2px solid currentColor;border-radius:3px}.bs-mode i.solid{background:currentColor}
+#pane-add .bs-split{gap:9px}#pane-add .bs-field-label{font-size:11px;font-weight:600;color:var(--ink)}
+#pane-add .bs-card{padding:12px;margin-bottom:12px}#pane-add .bs-h{font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--dim)}
+#pane-add .tile{padding:8px 4px;min-height:76px;gap:6px}#pane-add .tile canvas{background:repeating-conic-gradient(#10151e 0% 25%,#202733 0% 50%) 0 0/12px 12px}
+#pane-add .bs-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:5px}#pane-add .bs-chip{min-height:30px}
+#pane-add .bs-rotation-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+
+.bs-status{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 0 10px;border:1px solid var(--line);
+  border-radius:8px;background:var(--sunk)}
+.bs-status.live{border-color:var(--accent);background:var(--accent-bg)}
+.bs-st-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink)}
+.bs-st-t span{font-size:11px;color:var(--dim);line-height:1.35}
+.bs-card{border:1px solid var(--line);background:var(--sunk);border-radius:8px;padding:9px 10px;margin:0 0 8px}
+.bs-h{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);margin:0 0 6px}
+.bs-card .bs-h:not(:first-child){margin-top:9px}
+.bs-row{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.bs-split{justify-content:space-between;flex-wrap:wrap;margin:8px 0 0}
+.bs-sw{width:34px;height:34px;border-radius:6px;border:1px solid var(--line2);cursor:pointer;flex:none;padding:0}
+.bs-sw:hover{border-color:var(--accent)}
+.bs-pal{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
+.bs-pal span{width:16px;height:16px;border-radius:3px;border:1px solid var(--line2);cursor:pointer;flex:none}
+.bs-pal span:hover{outline:2px solid var(--accent);outline-offset:1px}
+.bs-pal .bs-div{width:1px;height:16px;border:0;background:var(--line2);margin:0 2px;cursor:default}
+.bs-pal .bs-div:hover{outline:0}
+.bs-sl{display:flex;align-items:center;gap:8px;margin:0 0 3px;font-size:10.5px;color:var(--dim)}
+.bs-sl span{width:46px;flex:none}
+.bs-sl input[type=range]{flex:1;min-width:0;accent-color:var(--accent);height:16px;margin:0}
+.bs-sl b{width:26px;text-align:right;font:600 10.5px var(--mono);color:var(--ink)}
+.bs-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bs-seg button{background:var(--panel);border:0;border-right:1px solid var(--line);color:var(--dim);
+  font:11.5px var(--ui);padding:5px 10px;cursor:pointer}
+.bs-seg button:last-child{border-right:0}
+.bs-seg button:hover{color:var(--ink)}
+.bs-seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.bs-chk{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);cursor:pointer}
+.bs-txt{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 8px;
+  font:13px var(--mono);color:var(--ink);margin:0 0 4px}
+.bs-txt:focus{outline:0;border-color:var(--accent)}
+.bs-num{width:64px;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 6px;
+  font:12px var(--mono);color:var(--ink);text-align:center}
+.bs-chips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.bs-chip{background:var(--panel);border:1px solid var(--line);border-radius:5px;color:var(--ink);
+  font:11.5px var(--ui);padding:4px 9px;cursor:pointer}
+.bs-chip:hover{border-color:var(--accent)}
+.bs-chip.has{border-style:dashed;border-color:var(--line2)}
+.bs-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin:0 0 8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px 6px;border:1px solid var(--line);
+  background:var(--panel);border-radius:7px;color:var(--ink);font:11.5px var(--ui);cursor:pointer}
+.tile:hover{border-color:var(--accent)}
+.tile canvas{display:block;image-rendering:pixelated;background:#050709;border-radius:3px}
+.tile.arm{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+
+
 #picker{position:fixed;z-index:50;width:238px;background:var(--panel);border:1px solid var(--line2);
   border-radius:8px;box-shadow:0 14px 40px #000a;padding:10px}
 #picker .ttl{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);
@@ -687,6 +745,19 @@ body canvas#scr.sizing{transition:width .45s cubic-bezier(.22,.8,.24,1),height .
 #modequick .i-sun{display:none}
 [data-mode=light] #modequick .i-sun{display:block} [data-mode=light] #modequick .i-moon{display:none}
 
+
+
+/* Build menu refinement */
+.bs-field-label{font-size:11px;font-weight:650;color:var(--ink);white-space:nowrap}
+.bs-rotation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.bs-rotation-grid .bs-chip{padding:7px 2px;font-size:11px}
+.bs-rotation{margin-top:7px}
+.bs-card{padding:12px;border-radius:10px}
+.bs-seg button{padding:7px 11px}
+.bs-chips .bs-chip{padding:8px 10px}
+.tile{min-height:73px;transition:border-color .12s,background .12s}
+.tile:hover{background:var(--sunk)}
+.bs-status{padding:12px;border-radius:10px}
 
 /* ==================== SECTION 09 | Performance Profiler ==================== */
 
@@ -2141,7 +2212,35 @@ body.gt-on .pop{z-index:460}
 .api-lesson-actions{display:flex;gap:7px;flex-wrap:wrap}
 .api-lesson-actions .btn{padding:8px 12px}
 </style>
-</head>
+<style>#luaProjectTabs{display:flex;gap:4px;min-width:0;overflow-x:auto;padding:3px 5px;border-left:1px solid #53627855}#luaProjectTabs[hidden]{display:none}.lua-project-tab{flex:none;border:1px solid #62748a55;background:transparent;color:inherit;border-radius:5px;padding:5px 10px;font:inherit;font-size:11px;cursor:pointer}.lua-project-tab:hover{background:#668bb522}.lua-project-tab.active{background:#3579b32b;border-color:#609bce;color:#72b9f4;font-weight:600}</style><style>
+#luaScriptRow{display:flex;flex:none;align-items:center;gap:8px;min-width:0;padding:4px 8px;background:var(--sunk);border-bottom:1px solid var(--line2)}
+#luaScriptRow[hidden]{display:none!important}
+.lua-row-label{flex:none;font-size:10px;font-weight:650;color:var(--dim);padding:0 6px;text-transform:uppercase;letter-spacing:.06em}
+#luaProjectTabs{position:relative;flex:1;min-width:0;display:flex;gap:4px;padding:2px 0;border:0;overflow-x:auto;scrollbar-width:thin}
+#luaProjectTabs .lua-project-tab{display:flex;align-items:center;gap:7px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 12px;border:1px solid transparent;border-radius:5px;color:var(--dim);background:transparent;font-size:12px;font-weight:600}
+#luaProjectTabs .lua-project-tab::before{content:"</>";font-family:monospace;font-size:11px;opacity:.75}
+#luaProjectTabs .lua-project-tab:hover{background:var(--panel);color:var(--ink)}
+#luaProjectTabs .lua-project-tab.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);box-shadow:none}
+#luaProjectTabs .lua-project-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+</style><style>#channelConflicts{position:absolute;top:8px;left:8px;right:8px;z-index:12;background:var(--panel,#202630);color:var(--text,#eee);border:1px solid #bd9147;border-radius:8px;padding:10px;max-height:38%;overflow:auto;box-shadow:0 4px 16px #0004;font-size:12px}#channelConflicts[hidden]{display:none}#channelConflicts strong{color:#e4b66a}.cc-item{padding:7px 0;border-top:1px solid #8884;margin-top:6px;overflow-wrap:anywhere}.cc-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.cc-actions button{background:var(--sunk,#252c36);color:inherit;border:1px solid #8886;border-radius:5px;padding:5px 8px;cursor:pointer}.cc-actions button:nth-child(2){border-color:#bd9147}.cc-actions button:disabled{opacity:.5;cursor:default}</style><style>#channelConflicts{left:auto;right:12px;top:12px;width:min(340px,90%);border:1px solid #8885;border-left:3px solid #d3a04e;border-radius:10px;padding:12px;background:var(--panel,#202630);box-shadow:0 8px 24px #0005}#channelConflicts strong{font-size:13px;color:inherit}.cc-note{font-size:11px;opacity:.8;padding:6px 0}.cc-item{line-height:1.5}.cc-actions button{padding:6px 9px}.cc-actions button:nth-child(2){background:#725321;color:#fff;border-color:#a77c37}.cc-touch{white-space:nowrap;font-size:11px}.cc-touch[aria-pressed="true"]{border-color:#568c79;color:#79c5a5}.cc-touch[aria-pressed="false"]{opacity:.75}</style><style>
+#channelConflicts{max-height:none;overflow:visible;width:min(340px,calc(100% - 24px));box-sizing:border-box;padding:9px 11px}
+.cc-head,.cc-nav{display:flex;align-items:center;justify-content:space-between;gap:6px}.cc-nav button,.cc-head button{background:var(--sunk);color:inherit;border:1px solid var(--line2);border-radius:5px;padding:3px 8px;cursor:pointer}.cc-nav button:disabled{opacity:.4;cursor:default}.cc-nav{margin-top:6px;font-size:11px}.cc-item{margin-top:5px;padding:5px 0 0}.cc-actions{margin-top:5px}.cc-actions button{padding:4px 7px}.cc-note{padding:3px 0}.cc-item>div:first-child{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tr-slide:not(.on){display:none!important}
+.tr-stage,.gt-card,.gt-hub,.gt-code pre{overscroll-behavior:none;overflow-anchor:none;scroll-behavior:auto!important}
+.tr-stage,.gt-card,.gt-hub{overflow-x:clip;overflow-y:auto}
+.tr-stage{display:block;flex:0 1 auto;min-height:0}
+.tr-slide.on{display:flow-root;transform:none!important;min-width:0}
+.tr-stage.swb-fits,.gt-card.swb-fits,.gt-hub.swb-fits,.gt-code pre.swb-fits{overflow:clip!important}
+.tr-bg,.gt-hub-bg{overflow:clip;overscroll-behavior:none}
+.tr-bg,.gt-hub-bg,.gt-card,.gt-confirm{touch-action:none!important;overscroll-behavior:none!important}
+@media(min-width:900px) and (min-height:650px){
+.tr{width:min(760px,calc(100vw - 36px));max-height:calc(100dvh - 36px)}
+.gt-card{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px)}
+.gt-hub{width:min(640px,100%);max-height:calc(100dvh - 36px)}
+.gt-code pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+.tr-dots{flex-wrap:wrap;overflow:clip}
+}
+</style></head>
 <body>
 
 
@@ -2679,6 +2778,7 @@ const IN_N=new Array(33).fill(0),IN_B=new Array(33).fill(false);
 const OUT_N=new Array(33).fill(0),OUT_B=new Array(33).fill(false);
 let L=null,tick=0,running=true,lastErr="",errLine=0,drawMs=0,frameErr="";
 let ITEMS=[],SEQ=null,COLC=null,CURCOL=[255,255,255,255],CURKEY="",CURCL=-1,CURCQ=0;
+let HIDE_LN=null,HIDE_SRC=null;
 
 
 let renderMove=null;
@@ -2704,7 +2804,9 @@ function curLine(x){
   return 0;}
 function add(op,x,args,box,str){
   if(!SEQ)return;
-  const line=curLine(x),k=op+"|"+line,n=SEQ[k]||0;SEQ[k]=n+1;
+  const line=curLine(x);
+  if(HIDE_LN&&line>=HIDE_LN[0]&&line<=HIDE_LN[1])return;
+  const k=op+"|"+line,n=SEQ[k]||0;SEQ[k]=n+1;
   ITEMS.push({op:op,line:line,seq:n,id:op+"|"+line+"|"+n,args:args,box:box,
     str:str===undefined?null:str,ck:CURKEY,cl:CURCL,cq:CURCQ,
     site:null,cs:null,copies:1});}
@@ -3184,7 +3286,7 @@ function autoScale(){const a=SIZES[+$("size").value],w=a[1],h=a[2];
   
 
   const cs=getComputedStyle(stage);let used=0,parts=0;
-  for(const c of stage.children){if(c.classList.contains("bezelbox"))continue;
+  for(const c of stage.children){if(c.classList.contains("bezelbox")||c.hidden||getComputedStyle(c).position==="absolute"||getComputedStyle(c).position==="fixed")continue;
     if(c.offsetHeight){used+=c.offsetHeight;parts++;}}
   used+=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parts*(parseFloat(cs.rowGap)||9)+16;
   const ah=Math.max(16,stage.clientHeight-used);
@@ -3553,42 +3655,41 @@ function overlay(){
     let a=placeFrom;
     if(!a&&curPt)a=clampPt([Math.floor(curPt[0]),Math.floor(curPt[1])]);
     if(a){
-      const b=placeFrom?placeAt:null,bx=boxFor(sp,a,b);
-      g.save();g.strokeStyle="#9dc2e2";g.setLineDash([3,2]);g.lineWidth=1;
-      g.fillStyle="#9dc2e230";
-      if(sp.seg&&placeFrom){const sg=segFor(sp,a,b);
-        g.beginPath();g.moveTo((sg.x1+.5)*k,(sg.y1+.5)*k);
-        g.lineTo((sg.x2+.5)*k,(sg.y2+.5)*k);g.stroke();}
-      g.fillRect(bx.x*k,bx.y*k,bx.w*k,bx.h*k);
+      const b=placeFrom?placeAt:null,bx=boxFor(sp,a,b),sg=segFor(sp,a,b);
+      try{drawLive(g,k,specLines(sp,bx,sg),col().concat([BS.alpha]));}catch(err){}
+      g.save();g.strokeStyle="rgba(157,194,226,.55)";g.setLineDash([3,2]);g.lineWidth=1;
       if(!(sp.seg&&placeFrom))g.strokeRect(Math.round(bx.x*k)+.5,Math.round(bx.y*k)+.5,
         Math.max(1,Math.round(bx.w*k))-1,Math.max(1,Math.round(bx.h*k))-1);
       if(!placeFrom){
-         
         const L=Math.max(5,k),x0=bx.x*k,y0=bx.y*k,x1=(bx.x+bx.w)*k,y1=(bx.y+bx.h)*k;
         const mx=Math.round((x0+x1)/2)+.5,my=Math.round((y0+y1)/2)+.5;
         g.setLineDash([]);g.beginPath();
         g.moveTo(x0-L-2,my);g.lineTo(x0-2,my);g.moveTo(x1+2,my);g.lineTo(x1+L+2,my);
         g.moveTo(mx,y0-L-2);g.lineTo(mx,y0-2);g.moveTo(mx,y1+2);g.lineTo(mx,y1+L+2);
         g.stroke();}
-      else if(!sp.fixed){
-        g.setLineDash([]);g.fillStyle="#9dc2e2";
-        g.font="10px ui-monospace,monospace";g.textBaseline="bottom";
-        g.fillText(bx.w+"×"+bx.h,bx.x*k,Math.max(10,bx.y*k-2));}
+      g.setLineDash([]);g.fillStyle="#9dc2e2";
+      g.font="10px ui-monospace,monospace";g.textBaseline="bottom";
+      const lbl=(placeFrom&&!sp.fixed)?bx.w+"\u00d7"+bx.h+"  @ "+bx.x+", "+bx.y:bx.x+", "+bx.y;
+      g.fillText(lbl,bx.x*k,Math.max(10,bx.y*k-2));
       g.restore();}}
    
   if(mode==="paint"&&curPt){
-    g.save();g.strokeStyle="#9dc2e2";g.setLineDash([3,2]);g.lineWidth=1;
-    g.fillStyle="#9dc2e218";
     const a=dragFrom,b=clampPt([Math.floor(curPt[0]),Math.floor(curPt[1])]);
-    if(tool==="line"&&a){g.beginPath();
-      g.moveTo((a[0]+.5)*k,(a[1]+.5)*k);g.lineTo((b[0]+.5)*k,(b[1]+.5)*k);g.stroke();}
-    else if(a){
+    let live=null;
+    if(tool==="line")live=a?["drawLine("+a[0]+", "+a[1]+", "+b[0]+", "+b[1]+")"]:["drawRectF("+b[0]+", "+b[1]+", 1, 1)"];
+    else if(tool==="pixel")live=["drawRectF("+b[0]+", "+b[1]+", 1, 1)"];
+    else if(tool==="rect"||tool==="frame"){
+      if(a){const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);
+        live=[tool==="frame"?"drawRect("+x+", "+y+", "+w+", "+h+")":"drawRectF("+x+", "+y+", "+(w+1)+", "+(h+1)+")"];}
+      else live=["drawRectF("+b[0]+", "+b[1]+", 1, 1)"];}
+    if(live)try{drawLive(g,k,live,col().concat([BS.alpha]));}catch(err){}
+    g.save();g.strokeStyle="rgba(157,194,226,.55)";g.setLineDash([3,2]);g.lineWidth=1;
+    if(a&&tool!=="line"&&tool!=="text"){
       const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]);
       const w=Math.abs(b[0]-a[0])+1,h=Math.abs(b[1]-a[1])+1;
-      if(tool==="rect")g.fillRect(x*k,y*k,w*k,h*k);
       g.strokeRect(Math.round(x*k)+.5,Math.round(y*k)+.5,
         Math.max(1,Math.round(w*k))-1,Math.max(1,Math.round(h*k))-1);}
-    else{g.strokeRect(Math.round(b[0]*k)+.5,Math.round(b[1]*k)+.5,
+    else if(!a){g.strokeRect(Math.round(b[0]*k)+.5,Math.round(b[1]*k)+.5,
       Math.max(1,Math.round(k))-1,Math.max(1,Math.round(k))-1);}
     g.restore();}
   if(mode==="touch"){const T=LG.touch;g.save();g.strokeStyle="#dfe8f0";g.lineWidth=1.5;
@@ -3723,7 +3824,7 @@ wrap.addEventListener("pointerdown",e=>{
   wrap.focus();
   const p=px(e),ip=[Math.floor(p[0]),Math.floor(p[1])];
   if(placing){placeFrom=clampPt(ip);placeAt=placeFrom;grab(e);return;}
-  if(mode==="touch"){const q=clampPt(ip),T=LG.touch;touchId=e.altKey?2:1;
+  if(mode==="touch"){if(!LG.touch.enabled)return;const q=clampPt(ip),T=LG.touch;touchId=e.altKey?2:1;
     if(touchId===1){T.d1=1;T.x1=q[0];T.y1=q[1];}else{T.d2=1;T.x2=q[0];T.y2=q[1];}
     grab(e);return;}
   if(mode==="paint"){paintDown(clampPt(ip),e);return;}
@@ -3746,9 +3847,9 @@ wrap.addEventListener("pointercancel",()=>{
 wrap.addEventListener("pointerup",e=>{
   if(mode==="touch"){releaseTouch();return;}
   if(placeFrom){
-    const sp=placing?placing.spec:null,a=placeFrom,b=placeAt;
+    const pl=placing,sp=pl?pl.spec:null,a=placeFrom,b=placeAt;
     placeFrom=null;placing=null;placeAt=null;
-    if(sp){place(sp,a,b);buildAdd();}
+    if(sp){place(sp,a,b);if(BS.keep)placing=pl;buildAdd(true);}
     return;}
   if(mode==="paint"){if(tool==="text"&&editing&&editing.paintAt)return;paintUp(e);return;}
   if(drag){
@@ -3786,6 +3887,7 @@ addEventListener("keydown",e=>{
   if(e.key==="Escape"&&Find.open){e.preventDefault();findClose();return;}
   if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"))return;
   if(!mod&&(e.key==="g"||e.key==="G")){e.preventDefault();setGrid(!gridOn);return;}
+  if(e.key==="Escape"&&(placing||placeFrom)){e.preventDefault();stopPlacing();return;}
   if(!sel.size)return;
   const s=e.shiftKey?10:1;
   if(e.key==="ArrowLeft"){e.preventDefault();nudge(-s,0);}
@@ -3793,8 +3895,7 @@ addEventListener("keydown",e=>{
   else if(e.key==="ArrowUp"){e.preventDefault();nudge(0,-s);}
   else if(e.key==="ArrowDown"){e.preventDefault();nudge(0,s);}
   else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();deleteItems(selItems());}
-  else if(e.key==="Escape"){if(placing||placeFrom){placing=null;placeAt=null;placeFrom=null;buildAdd();tip("Placing cancelled.");}
-    else setSel([]);}});
+  else if(e.key==="Escape"){setSel([]);}});
 
 
 /* ==================== SECTION 12 | Inline Text Editing ==================== */
@@ -3813,9 +3914,12 @@ function commitTed(){
   if(!cur)return;
   if(cur.paintAt){
     if(v){
-      const t=v.replace(/"/g,""),tx=Math.max(0,Math.min(SW.w-SW.textW(t),cur.paintAt[0])),
-        ty=Math.max(0,Math.min(SW.h-FONT.h,cur.paintAt[1]));
-      addDraw(["screen.setColor("+col().join(",")+")",'screen.drawText('+tx+","+ty+',"'+t+'")']);}
+      const t=v.replace(/["\\]/g,""),[w,h,p]=fontMetrics(),rot=BS.textRotate===90,
+        tw=rot?h:(t.length-1)*p+w,th=rot?t.length*p:h,
+        tx=Math.max(0,Math.min(SW.w-tw,cur.paintAt[0])),
+        ty=Math.max(0,Math.min(SW.h-th,cur.paintAt[1]));
+      const call=BS.size===1&&!rot?'screen.drawText('+tx+', '+ty+', "'+t+'")':customTextCall(tx,ty,t);
+      addDraw([colLine(),call],call.startsWith('screen.')?null:call.split('(')[0]);}
     return;}
   if(cur.item)writeText(cur.item,v);
 }
@@ -3958,20 +4062,20 @@ const BASIC=[
  {n:"Line",op:"drawLine",seg:true,f:(b,s)=>["drawLine("+s.x1+", "+s.y1+", "+s.x2+", "+s.y2+")"]},
  {n:"Circle",op:"drawCircle",f:b=>circ("drawCircle",b)},
  {n:"Disc",op:"drawCircleF",f:b=>circ("drawCircleF",b)},
- {n:"Triangle",op:"drawTriangle",f:b=>
+ {n:"Triangle",op:"drawTriangle",rotatable:true,f:b=>
    ["drawTriangle("+mid(b.x,b.w)+", "+b.y+", "+(b.x+b.w-1)+", "+(b.y+b.h-1)+", "+b.x+", "+(b.y+b.h-1)+")"]},
- {n:"Tri fill",op:"drawTriangleF",f:b=>
+ {n:"Tri fill",op:"drawTriangleF",rotatable:true,f:b=>
    ["drawTriangleF("+mid(b.x,b.w)+", "+b.y+", "+(b.x+b.w-1)+", "+(b.y+b.h-1)+", "+b.x+", "+(b.y+b.h-1)+")"]},
  {n:"Pixel",op:"drawRectF",f:b=>["drawRectF("+b.x+", "+b.y+", "+b.w+", "+b.h+")"]},
- {n:"Text",op:"drawText",fixed:[19,5],f:b=>['drawText('+b.x+", "+b.y+', "TEXT")']},
- {n:"Text box",op:"drawTextBox",min:[19,5],f:b=>['drawTextBox('+b.x+", "+b.y+", "+b.w+", "+b.h+', "TEXT", 0, 0)']}
+ {n:"Text",op:"drawText",text:true,fixed:[19,5],fixedFn:()=>textDims(),f:b=>textStmts(b,false)},
+ {n:"Text box",op:"drawTextBox",text:true,min:[19,5],f:b=>textStmts(b,true)}
 ];
 const COMBO=[
  {n:"Diamond",op:"drawTriangleF",f:b=>{
    const cx=mid(b.x,b.w),cy=mid(b.y,b.h),r=b.x+b.w-1,t=b.y+b.h-1;return[
    "drawTriangleF("+cx+", "+b.y+", "+r+", "+cy+", "+b.x+", "+cy+")",
    "drawTriangleF("+cx+", "+t+", "+r+", "+cy+", "+b.x+", "+cy+")"];}},
- {n:"Arrow",op:"drawTriangleF",f:b=>{
+ {n:"Arrow",op:"drawTriangleF",rotatable:true,f:b=>{
    const cx=mid(b.x,b.w),hy=b.y+Math.min(b.h-1,R2(b.h*0.45));
    const sw=Math.max(1,Math.min(b.w,R2(b.w*0.34)));return[
    "drawTriangleF("+cx+", "+b.y+", "+(b.x+b.w-1)+", "+hy+", "+b.x+", "+hy+")",
@@ -3981,7 +4085,7 @@ const COMBO=[
    const cx=mid(b.x,b.w),cy=mid(b.y,b.h);return[
    "drawRectF("+b.x+", "+(cy-Math.floor((th-1)/2))+", "+b.w+", "+th+")",
    "drawRectF("+(cx-Math.floor((tw-1)/2))+", "+b.y+", "+tw+", "+b.h+")"];}},
- {n:"Chevron",op:"drawLine",f:b=>{
+ {n:"Chevron",op:"drawLine",rotatable:true,f:b=>{
    const cx=mid(b.x,b.w),t=b.y+b.h-1,r=b.x+b.w-1;return[
    "drawLine("+b.x+", "+t+", "+cx+", "+b.y+")",
    "drawLine("+cx+", "+b.y+", "+r+", "+t+")"];}},
@@ -3996,7 +4100,7 @@ const COMBO=[
    "drawRectF("+(b.x+1)+", "+b.y+", "+(b.w-2)+", "+b.h+")",
    "drawRectF("+b.x+", "+(b.y+1)+", "+b.w+", "+(b.h-2)+")"]
    :["drawRectF("+b.x+", "+b.y+", "+b.w+", "+b.h+")"]},
- {n:"Bar",op:"drawRect",f:b=>{const o=["drawRect("+b.x+", "+b.y+", "+(b.w-1)+", "+(b.h-1)+")"];
+ {n:"Bar",rotatable:true,op:"drawRect",f:b=>{const o=["drawRect("+b.x+", "+b.y+", "+(b.w-1)+", "+(b.h-1)+")"];
    if(b.w>=5&&b.h>=5)o.push("drawRectF("+(b.x+2)+", "+(b.y+2)+", "+Math.max(1,R2((b.w-4)*0.6))+", "+(b.h-4)+")");
    return o;}},
  {n:"Label",op:"drawRectF",min:[21,7],f:b=>[
@@ -4010,7 +4114,7 @@ const COMBO=[
    "drawLine("+r+", "+c+", "+(r-ax)+", "+c+")","drawLine("+r+", "+c+", "+r+", "+(c+ay)+")",
    "drawLine("+a+", "+t+", "+(a+ax)+", "+t+")","drawLine("+a+", "+t+", "+a+", "+(t-ay)+")",
    "drawLine("+r+", "+t+", "+(r-ax)+", "+t+")","drawLine("+r+", "+t+", "+r+", "+(t-ay)+")"];}},
- {n:"Tick row",op:"drawRectF",f:b=>{const o=[];
+ {n:"Tick row",rotatable:true,op:"drawRectF",f:b=>{const o=[];
    for(let i=0;i<5;i++){const tall=i%2===0,hh=tall?b.h:Math.max(1,R2(b.h*0.55));
      o.push("drawRectF("+(b.x+R2(i*(b.w-1)/4))+", "+(b.y+b.h-hh)+", 1, "+hh+")");}
    return o;}}
@@ -4019,8 +4123,186 @@ function ctr(){return[Math.round(SW.w/2),Math.round(SW.h/2)];}
 
 
 
+/* ==================== BUILD MENU+ | Style, Live Preview, Text Sizes ==================== */
+
+const BS={fill:true,alpha:255,keep:true,text:"TEXT",size:1,rotate:0,textRotate:0,align:0,valign:0};
+try{const s=JSON.parse(localStorage.getItem("swb-build")||"{}");
+  for(const k in s)if(k in BS&&typeof s[k]===typeof BS[k])BS[k]=s[k];}catch(e){}
+if(![0,1,2,3,4].includes(BS.size))BS.size=1;
+const saveBS=()=>{try{localStorage.setItem("swb-build",JSON.stringify(BS));}catch(e){}};
+const cleanText=()=>(String(BS.text).replace(/["\\\r\n]/g,"").slice(0,60))||"TEXT";
+const colLine=()=>"screen.setColor("+col().map(v=>Math.round(v)).join(", ")+(BS.alpha<255?", "+BS.alpha:"")+")";
+const fontMetrics=()=>BS.size===0?[3,4,4]:[4*BS.size,5*BS.size,5*BS.size];
+const textDims=()=>{const t=cleanText(),[w,h,p]=fontMetrics(),rot=BS.textRotate===90;
+  return rot?[h,t.length*p]:[(t.length-1)*p+w,h];};
+function textStmts(b,box){
+  const t=cleanText(),[w,h,p]=fontMetrics(),rot=BS.textRotate===90;
+  const [tw,th]=textDims();let x=b.x,y=b.y;
+  if(box){x=BS.align<0?b.x:BS.align>0?b.x+b.w-tw:b.x+Math.floor((b.w-tw)/2);
+    y=BS.valign<0?b.y:BS.valign>0?b.y+b.h-th:b.y+Math.floor((b.h-th)/2);}
+  if(BS.size===1&&!rot)return box?['drawTextBox('+b.x+', '+b.y+', '+b.w+', '+b.h+', "'+t+'", '+BS.align+', '+BS.valign+')']:['drawText('+x+', '+y+', "'+t+'")'];
+  return[customTextCall(x,y,t)];
+}
+function customTextCall(x,y,t){
+ const rot=BS.textRotate===90;
+ if(BS.size===0)return (rot?'TXT_ROT':'TXT')+'('+x+', '+y+', "'+t+'")';
+ return 'SWB_FONT('+x+', '+y+', "'+t+'", '+BS.size+', '+(rot?1:0)+')';
+}
+function rotateShape(st,b){
+  if(!BS.rotate)return st;
+  const deg=BS.rotate;
+  const pt=(x,y)=>{const dx=x-b.x,dy=y-b.y;return deg===90?[b.x+b.h-1-dy,b.y+dx]:deg===180?[b.x+b.w-1-dx,b.y+b.h-1-dy]:[b.x+dy,b.y+b.w-1-dx];};
+  const out=[];
+  for(const line of st){const m=/^(drawLine|drawTriangleF|drawTriangle|drawRectF|drawRect)\(([^)]*)\)$/.exec(line);
+    if(!m){out.push(line);continue;}const op=m[1],a=m[2].split(',').map(Number);
+    if(op==='drawLine'){const u=pt(a[0],a[1]),v=pt(a[2],a[3]);out.push('drawLine('+[...u,...v].join(', ')+')');}
+    else if(op.startsWith('drawTriangle')){const v=[];for(let i=0;i<6;i+=2)v.push(...pt(a[i],a[i+1]));out.push(op+'('+v.join(', ')+')');}
+    else {const x=a[0],y=a[1],w=a[2],h=a[3],q=op==='drawRect'?0:1;
+      const corners=[pt(x,y),pt(x+w-q,y),pt(x+w-q,y+h-q),pt(x,y+h-q)];
+      const xs=corners.map(v=>v[0]),ys=corners.map(v=>v[1]);out.push(op+'('+[Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs)+q,Math.max(...ys)-Math.min(...ys)+q].join(', ')+')');
+    }
+  }return out;
+}
+function specLines(spec,bx,sg){const t=cleanText();if(spec.rotatable&&BS.rotate%180)bx={...bx,w:bx.h,h:bx.w};let lines=spec.f(bx,sg).map(s=>s.replace('"TEXT"','"'+t+'"'));
+  return spec.text?lines:(spec.rotatable?rotateShape(lines,bx):lines);}
+const FAM=[
+  {id:"rect",n:"Rectangle",f:"Fill",o:"Frame"},
+  {id:"circle",n:"Circle",f:"Disc",o:"Circle"},
+  {id:"tri",n:"Triangle",f:"Tri fill",o:"Triangle"},
+  {id:"line",n:"Line",f:"Line",o:"Line"},
+  {id:"pixel",n:"Pixel",f:"Pixel",o:"Pixel"}];
+const specByName=n=>BASIC.find(s=>s.n===n);
+const famSpec=fm=>specByName(BS.fill?fm.f:fm.o);
+const blinkAdded=(a,b)=>{try{showCodeAddedLines(a,b,{noFocus:true});}catch(e){}};
+
+/* offscreen pixel renderer: same drawing code as the real screen, own buffer */
+function mkPV(w,h){
+  const p=Object.create(SW);p.w=w;p.h=h;p.buf=new Uint8ClampedArray(w*h*4);p.col=[255,255,255,255];
+  p.px=function(x,y){x=Math.floor(x);y=Math.floor(y);
+    if(x<0||y<0||x>=this.w||y>=this.h)return;
+    const i=(y*this.w+x)*4,B=this.buf,c=this.col;
+    B[i]=c[0];B[i+1]=c[1];B[i+2]=c[2];B[i+3]=c[3];};
+  return p;}
+function pvText(p,x,y,s,k){
+  x=Math.floor(x);y=Math.floor(y);s=String(s);
+  for(let i=0;i<s.length;i++){const g=glyphOf(s[i]);if(!g)continue;
+    for(let r=0;r<FONT.h;r++){const bits=g[r]||0;let c=0;
+      while(c<FONT.w){
+        if(bits&(1<<(FONT.w-1-c))){const s0=c;
+          while(c<FONT.w-1&&(bits&(1<<(FONT.w-2-c))))c++;
+          p.rectF(x+i*FONT.pitch*k+s0*k,y+r*k,(c-s0+1)*k,k);}
+        c++;}}}}
+function pvCompact(p,x,y,str,rot){
+  str=String(str).toUpperCase();for(let i=0;i<str.length;i++){
+    let c=str.charCodeAt(i)*3-95;if(c>193)c-=78;
+    const bits=parseInt(FONT_DATA.slice(c-1,c+2),16)||0;
+    for(let j=0;j<12;j++)if(bits&(1<<(11-j))){
+      if(rot)p.line(x+3-j%4,y+i*4+Math.floor(j/4),x+4-j%4,y+i*4+Math.floor(j/4));
+      else p.line(x+Math.floor(j/4)+i*4,y+j%4,x+Math.floor(j/4)+i*4,y+j%4+1);
+    }
+  }
+}
+function runStmts(p,stmts,rgba){
+  p.col=rgba.slice();
+  for(const st of stmts){
+    const m=/^(?:screen\.)?(\w+)\((.*)\)\s*$/.exec(st);if(!m)continue;
+    const nm=m[1];let args=m[2],str=null;
+    const sm=/"((?:[^"\\]|\\.)*)"/.exec(args);
+    if(sm){str=sm[1];args=args.replace(sm[0],"0");}
+    const a=args.split(",").map(v=>Number(v.trim())||0);
+    switch(nm){
+      case"setColor":p.col=[a[0],a[1],a[2],a.length>3?a[3]:255];break;
+      case"drawLine":p.line(a[0],a[1],a[2],a[3]);break;
+      case"drawRect":p.rect(a[0],a[1],a[2],a[3]);break;
+      case"drawRectF":p.rectF(a[0],a[1],a[2],a[3]);break;
+      case"drawCircle":p.circle(a[0],a[1],a[2]);break;
+      case"drawCircleF":p.circleF(a[0],a[1],a[2]);break;
+      case"drawTriangle":p.tri(a[0],a[1],a[2],a[3],a[4],a[5]);break;
+      case"drawTriangleF":p.triF(a[0],a[1],a[2],a[3],a[4],a[5]);break;
+      case"drawText":p.text(a[0],a[1],str||"");break;
+      case"TXT":pvCompact(p,a[0],a[1],str||"",false);break;
+      case"TXT_ROT":pvCompact(p,a[0],a[1],str||"",true);break;
+      case"SWB_FONT":{const k=a[3]||1,rot=a[4];const t=str||"";for(let i=0;i<t.length;i++){const g=glyphOf(t[i]);if(!g)continue;for(let r=0;r<5;r++)for(let c=0;c<4;c++)if(g[r]&(8>>c))p.rectF(a[0]+(rot?4-r:i*5+c)*k,a[1]+(rot?i*5+c:r)*k,k,k);}break;}
+      case"SWB_TEXT_ROT":{const text=str||"";for(let i=0;i<text.length;i++){
+        const glyph=glyphOf(text[i]);if(!glyph)continue;
+        for(let r=0;r<5;r++)for(let c=0;c<4;c++)if((glyph[r]||0)&(8>>c))p.px(a[0]+4-r,a[1]+i*5+c);
+      }break;}
+      case"drawTextBox":p.textBox(a[0],a[1],a[2],a[3],str||"",a[5]||0,a[6]||0);break;
+      default:{const tm=/^drawText(\d+)$/.exec(nm);if(tm)pvText(p,a[0],a[1],str||"",+tm[1]);}}}}
+function pvImage(p){
+  const c=p._cv||(p._cv=document.createElement("canvas"));
+  if(c.width!==p.w||c.height!==p.h){c.width=p.w;c.height=p.h;}
+  const B=p.buf,d=new Uint8ClampedArray(B.length);
+  for(let i=0;i<B.length;i+=4){d[i]=GAM[B[i]];d[i+1]=GAM[B[i+1]];d[i+2]=GAM[B[i+2]];d[i+3]=B[i+3];}
+  c.getContext("2d").putImageData(new ImageData(d,p.w,p.h),0,0);return c;}
+let PVMAIN=null;
+function drawLive(g,k,stmts,rgba){
+  if(!PVMAIN)PVMAIN=mkPV(SW.w,SW.h);
+  if(PVMAIN.w!==SW.w||PVMAIN.h!==SW.h){PVMAIN.w=SW.w;PVMAIN.h=SW.h;PVMAIN.buf=new Uint8ClampedArray(SW.w*SW.h*4);}
+  else PVMAIN.buf.fill(0);
+  runStmts(PVMAIN,stmts,rgba);
+  g.save();g.imageSmoothingEnabled=false;g.drawImage(pvImage(PVMAIN),0,0,SW.w*k,SW.h*k);g.restore();}
+function paintIcon(c,spec){
+  const p=mkPV(32,22);let st;
+  if(spec.text){const [w,h,pitch]=fontMetrics(),rot=BS.textRotate===90;const x=Math.max(0,Math.floor((32-(rot?h:w))/2)),y=Math.max(0,Math.floor((22-(rot?w:h))/2));st=[BS.size===1&&!rot?'drawText('+x+', '+y+', "A")':customTextCall(x,y,"A")];}
+  else if(spec.n==="Pixel")st=specLines(spec,{x:14,y:9,w:4,h:4},{x1:14,y1:9,x2:17,y2:12});
+  else {const vertical=spec.rotatable&&BS.rotate%180;const w=vertical?12:24,h=vertical?18:14;st=specLines(spec,{x:Math.floor((32-w)/2),y:Math.floor((22-h)/2),w,h},{x1:4,y1:17,x2:27,y2:4});}
+  runStmts(p,st,[...col(),BS.alpha]);c.width=32;c.height=22;c.getContext("2d").drawImage(pvImage(p),0,0);c.style.width="64px";c.style.height="44px";c._bsSpec=spec;
+}
+function refreshBuildIcons(){document.querySelectorAll('#pane-add .tile canvas').forEach(c=>{if(c._bsSpec)paintIcon(c,c._bsSpec);});}
+window.__bsSync=function(){
+  const c=col();
+  [["bs-r",0],["bs-g",1],["bs-b",2]].forEach(x=>{const i=$(x[0]);
+    if(i&&document.activeElement!==i){i.value=c[x[1]];const n=$(x[0]+"-n");if(n)n.textContent=c[x[1]];}});
+  const s=$("bs-sw");if(s)s.style.background=css(c);refreshBuildIcons();};
+
+/* Compact 3x4 bitmap font. Only inserted when the user places custom text. */
+const FONT_DATA="0000D0808F6F5FAB6D5B7080690096525272120222010168F9F5F1BBD9DBE2FDDBFBB8BCFBFEAF0A01A025055505289C69D7A7FB6699F96FB9FA869BF2F9F921EF69F11FCFF8F696FA4F9EFA55BB8F8F1FE1EF3FD2DC3CBFDF9086109F4841118406F90F09F6642";
+function fontSource(rot){return [
+  'function '+(rot?'TXT_ROT':'TXT')+'(x,y,t)',
+  ' t=tostring(t)',
+  ' for i=1,#t do',
+  '  local c=t:sub(i,i):upper():byte()*3-95',
+  '  if c>193 then c=c-78 end',
+  '  local bits=tonumber("0x"..string.sub("'+FONT_DATA+'",c,c+2)) or 0',
+  '  for j=0,11 do',
+  '   if bits & (1<<(11-j))>0 then',
+  rot?'    local bx=x+3-j%4;local by=y+i*4+j//4-4;screen.drawLine(bx,by,bx+1,by)':'    local bx=x+j//4+i*4-4;local by=y+j%4;screen.drawLine(bx,by,bx,by+1)',
+  '   end', '  end', ' end', 'end'].join('\n');}
+function builtinRotSource(){return [
+ 'function SWB_TEXT_ROT(x,y,t)',
+ ' t=tostring(t)',
+ ' for i=1,#t do',
+ '  local ch=t:sub(i,i):upper()',
+ '  local glyph=SWB_ROT_GLYPHS[ch]',
+ '  if glyph then for r=1,5 do',
+ '   local bits=tonumber(glyph:sub(r,r),16) or 0',
+ '   for c=0,3 do if bits & (8>>c)>0 then screen.drawRectF(x+4-r,y+(i-1)*5+c,1,1) end end',
+ '  end end', ' end', 'end'].join('\n');}
+function withTextFn(code,kind){
+  if(!kind)return code;
+  let source='';
+  if(kind==='TXT'||kind==='TXT_ROT'){
+    if(!new RegExp('function\\s+'+kind+'\\s*\\(').test(code))source=fontSource(kind==='TXT_ROT');
+   }else if(kind==='SWB_FONT'){
+    if(!/function\s+SWB_FONT\s*\(/.test(code)){
+      const keys=Object.keys(DEF.g),data=keys.map(k=>DEF.g[k]).join('');
+      source=[`function SWB_FONT(x,y,t,k,rot)`,` local chars=${JSON.stringify(keys.join(''))}`,` local data="${data}"`,` for i=1,#t do`,`  local n=chars:find(t:sub(i,i):upper(),1,true)`,`  if n then for r=0,4 do`,`   local b=tonumber(data:sub(n*5-4+r,n*5-4+r),16)`,`   for c=0,3 do if b & (8>>c)>0 then`,`    local a,d=(i-1)*5+c,r`,`    if rot==1 then a,d=4-r,a end`,`    screen.drawRectF(x+a*k,y+d*k,k,k)`,`   end end`,`  end end`,` end`,`end`].join('\n');
+    }
+  }else if(kind==='SWB_TEXT_ROT'){
+    if(!/function\s+SWB_TEXT_ROT\s*\(/.test(code)){
+      const rows=Object.entries(DEF.g).map(([k,v])=>' ['+JSON.stringify(k)+']='+JSON.stringify(v)+',');
+      source='local SWB_ROT_GLYPHS={\n'+rows.join('\n')+'\n}\n'+builtinRotSource();
+    }
+  }
+  if(!source)return code;
+  const m=/^[ \t]*function\s+(?:onTick|onDraw)\b/m.exec(code),at=m?m.index:0;
+  return code.slice(0,at)+source+'\n\n'+code.slice(at);
+}
+function chooseSize(k){BS.size=k;saveBS();buildAdd(true);
+  tip(fontMetrics().slice(0,2).join(' × ')+' px font selected. Helpers are added only when needed.');}
 function boxFor(spec,a,b){
-  if(spec.fixed){const p=b||a,fw=spec.fixed[0],fh=spec.fixed[1];
+  if(spec.fixed){const p=b||a,fx=spec.fixedFn?spec.fixedFn():spec.fixed,fw=fx[0],fh=fx[1];
     return{x:Math.max(0,Math.min(SW.w-fw,p[0])),y:Math.max(0,Math.min(SW.h-fh,p[1])),w:fw,h:fh};}
   a=clampPt(a);b=b?clampPt(b):a;
   const bx={x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),
@@ -4033,17 +4315,23 @@ function segFor(spec,a,b){a=clampPt(a);b=b?clampPt(b):a;
   return{x1:a[0],y1:a[1],x2:b[0],y2:b[1]};}
 function place(spec,a,b){
   const bx=boxFor(spec,a,b),sg=segFor(spec,a,b);
-  const lines=["screen.setColor("+col().map(Math.round).join(", ")+")"];
-  for(const st of spec.f(bx,sg))lines.push("screen."+st);
-  addDraw(lines);
-  pendingOp=spec.op;}
-function armPlace(spec,btn){
-  if(placing&&placing.spec===spec){placing=null;buildAdd();tip("Placing cancelled.");return;}
-  placing={spec:spec};lastSpec=spec;placeAt=null;placeFrom=null;
-  buildAdd();
-  if(btn)btn.classList.add("arm");
-  tip(spec.fixed?"Press on the display where the text goes. Escape cancels."
-    :"Press on the display and drag out the "+spec.n.toLowerCase()+". Escape cancels.");}
+  const lines=[colLine()];let font=null;
+  for(const st of specLines(spec,bx,sg)){
+    const custom=/^(TXT|TXT_ROT|SWB_TEXT_ROT|SWB_FONT)\(/.exec(st);
+    if(custom)font=custom[1];
+    lines.push((custom?'':'screen.')+st);
+  }
+  addDraw(lines,font);
+  pendingOp=font?null:spec.op;}
+function stopPlacing(quiet){
+  placing=null;placeAt=null;placeFrom=null;buildAdd(true);
+  if(!quiet)tip("Placing stopped.");}
+function armPlace(spec,btn,fam){
+  if(placing&&(fam?placing.fam===fam:placing.spec===spec)){stopPlacing();return;}
+  placing={spec:spec,fam:fam||null};lastSpec=spec;placeAt=null;placeFrom=null;
+  buildAdd(true);
+  tip(spec.fixed?"Click on the display where the text goes. Escape stops."
+    :"Click and drag on the display to size the "+(fam?fam.n:spec.n).toLowerCase()+". Escape stops.");}
 
 function addBackground(){
   const code=codeEl.value;
@@ -4059,7 +4347,7 @@ function addBackground(){
     if(at<0){tip("Could not read onDraw().");return;}
     pushUndo(code);
     codeEl.value=code.slice(0,at)+"\n\tscreen.setColor("+newCol+")\n\tscreen.drawClear()"+code.slice(at);
-    onCode(true);tip("Background added at the top of onDraw().");return;}
+    onCode(true);blinkAdded(code,codeEl.value);tip("Background added at the top of onDraw().");return;}
   const before=sites.filter(s=>s.head<clear.head);
   const cs=[...before].reverse().find(s=>s.op==="setColor");
   const ls=code.lastIndexOf("\n",clear.head-1)+1,indent=/^[ \t]*/.exec(code.slice(ls))[0];
@@ -4079,19 +4367,118 @@ function addBackground(){
       const le=code.indexOf("\n",clear.close);
       const end=le<0?code.length:le;
       edits.push({s:end,e:end,text:"\n"+indent+"screen.setColor("+old+")"});}}
-  commit(edits,"Background changed to "+newCol+".");}
-function buildAdd(){
-  const p=$("pane-add");if(!p)return;p.innerHTML="";
-  const section=(title,list)=>{
-    p.appendChild(el("div","hd",title+"<hr>"));
-    const g=el("div","grid");
-    for(const spec of list){
-      const b=el("button","btn"+(placing&&placing.spec===spec?" arm":""),spec.n);
-      b.addEventListener("click",()=>armPlace(spec,b));
+  if(commit(edits,"Background changed to "+newCol+"."))blinkAdded(code,codeEl.value);}
+function buildAdd(force){
+  const p=$("pane-add");if(!p)return;
+  const ae=document.activeElement;
+  if(!force&&ae&&ae!==document.body&&p.contains(ae)&&(ae.tagName==="INPUT"||ae.tagName==="SELECT"))return;
+  const keepScroll=p.scrollTop;p.innerHTML="";
+
+  /* status line */
+  const st=el("div","bs-status"+(placing?" live":""));
+  if(placing){
+    st.appendChild(el("div","bs-st-t","<b>Placing "+(placing.fam?placing.fam.n:placing.spec.n)+"</b><span>Drag on the display. You see the real result before you let go.</span>"));
+    const sb=el("button","btn","Stop");sb.addEventListener("click",()=>stopPlacing());st.appendChild(sb);}
+  else st.appendChild(el("div","bs-st-t","<b>Pick something to add</b><span>Then drag on the display. It shows live, exactly as it will be drawn.</span>"));
+  p.appendChild(st);
+
+  /* style card */
+  const card=el("div","bs-card");
+  card.appendChild(el("div","bs-h","Style"));
+  const crow=el("div","bs-row");
+  const sw=el("button","bs-sw");sw.id="bs-sw";sw.type="button";sw.title="Open the full colour picker";
+  sw.addEventListener("click",()=>openPicker(col(),null,sw,"Build colour"));
+  crow.appendChild(sw);
+  const pal=el("div","bs-pal");
+  const mkSw=(c,t)=>{const s=el("span");s.style.background=css(c);s.title=t;
+    s.addEventListener("click",()=>{setPaint(c);setHSVfromRGB(c);});pal.appendChild(s);};
+  const PRE=[[255,255,255],[190,190,190],[100,100,100],[0,0,0],[255,40,40],[255,140,0],[255,220,0],[60,220,70],[0,220,220],[50,110,255],[170,70,255],[255,70,170]];
+  PRE.forEach(c=>mkSw(c,"setColor("+c.join(", ")+")"));
+  if(SRC.cols.length){const d=el("span","bs-div");pal.appendChild(d);
+    SRC.cols.slice(0,12).forEach(g=>mkSw(g.rgb,"From your script: setColor("+g.key+")"));}
+  crow.appendChild(pal);card.appendChild(crow);
+  const slider=(id,lab,max,val,on)=>{const w=el("label","bs-sl");w.appendChild(el("span",null,lab));
+    const i=el("input");i.type="range";i.min=0;i.max=max;i.value=val;i.id=id;i.name=id;
+    const n=el("b",null,String(val));n.id=id+"-n";
+    i.addEventListener("input",()=>{n.textContent=i.value;on(+i.value);});
+    w.appendChild(i);w.appendChild(n);return w;};
+  const setCh=(k,v)=>{const c=col();c[k]=v;setPaint(c);setHSVfromRGB(c);};
+  card.appendChild(slider("bs-r","R",255,col()[0],v=>setCh(0,v)));
+  card.appendChild(slider("bs-g","G",255,col()[1],v=>setCh(1,v)));
+  card.appendChild(slider("bs-b","B",255,col()[2],v=>setCh(2,v)));
+  card.appendChild(slider("bs-a","Opacity",255,BS.alpha,v=>{BS.alpha=v;saveBS();refreshBuildIcons();}));
+  const frow=el("div","bs-row bs-split");
+  const seg=el("div","bs-seg bs-mode");
+  [["Filled",true],["Outline",false]].forEach(x=>{
+    const b=el("button",BS.fill===x[1]?"on":"",`<i class="${x[1]?"solid":"hollow"}"></i><span>${x[0]}</span>`);b.type="button";
+    b.addEventListener("click",()=>{BS.fill=x[1];saveBS();
+      if(placing&&placing.fam)placing.spec=lastSpec=famSpec(placing.fam);buildAdd(true);});
+    seg.appendChild(b);});
+  frow.appendChild(el("span","bs-field-label","Shape style"));frow.appendChild(seg);
+  const kp=el("label","bs-chk");const kc=el("input");kc.type="checkbox";kc.name="bs-keep";kc.checked=BS.keep;
+  kc.addEventListener("change",()=>{BS.keep=kc.checked;saveBS();});
+  kp.appendChild(kc);kp.appendChild(document.createTextNode(" Keep tool on"));
+  kp.title="Stay in the tool after placing so you can add several in a row";
+  frow.appendChild(kp);card.appendChild(frow);
+  p.appendChild(card);
+
+  const rotation=el("div","bs-card bs-rotation");
+  rotation.appendChild(el("div","bs-h","Orientation · directional shapes, bars & ticks"));
+  const rb=el("div","bs-rotation-grid");
+  [[0,"↑ 0°"],[90,"→ 90°"],[180,"↓ 180°"],[270,"← 270°"]].forEach(([deg,label])=>{
+    const b=el("button","bs-chip"+(BS.rotate===deg?" on":""),label);b.type="button";
+    b.addEventListener("click",()=>{BS.rotate=deg;saveBS();buildAdd(true);});rb.appendChild(b);});
+  rotation.appendChild(rb);p.appendChild(rotation);
+
+  /* tiles */
+  const tiles=(list,fam)=>{const g=el("div","tile-grid");
+    for(const it of list){
+      const sp=fam?famSpec(it):it,label=fam?it.n:it.n;
+      const b=el("button","tile"+((fam?placing&&placing.fam===it:placing&&placing.spec===sp)?" arm":""));
+      b.type="button";b.title=fam?"Drag out a "+it.n.toLowerCase()+" ("+(BS.fill?"filled":"outline")+")":"Drag out a "+it.n.toLowerCase();
+      const c=document.createElement("canvas");paintIcon(c,sp);b.appendChild(c);
+      b.appendChild(el("span",null,label));
+      b.addEventListener("click",()=>armPlace(sp,null,fam?it:null));
       g.appendChild(b);}
-    p.appendChild(g);};
-  section("Basic shapes",BASIC);
-  section("Made of parts",COMBO);
+    return g;};
+  p.appendChild(el("div","hd","Shapes<hr>"));
+  p.appendChild(tiles(FAM,true));
+  p.appendChild(el("div","hd","Made of parts<hr>"));
+  p.appendChild(tiles(COMBO,false));
+
+
+  /* text */
+  p.appendChild(el("div","hd","Text<hr>"));
+  const tc=el("div","bs-card");
+  const ti=el("input");ti.type="text";ti.className="bs-txt";ti.name="bs-text";ti.value=BS.text;
+  ti.placeholder="Text to place";ti.maxLength=60;
+  ti.addEventListener("input",()=>{BS.text=ti.value;saveBS();});
+  ti.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")ti.blur();});
+  tc.appendChild(ti);
+  tc.appendChild(el("div","bs-h","Size"));
+  const chips=el("div","bs-chips");
+  [[0,"3 × 4 px"],[1,"4 × 5 px"],[2,"8 × 10 px"],[3,"12 × 15 px"],[4,"16 × 20 px"]].forEach(([k,label])=>{
+    const b=el("button","bs-chip"+(BS.size===k?" on":""),label);
+    b.type="button";b.addEventListener("click",()=>chooseSize(k));chips.appendChild(b);});
+  tc.appendChild(chips);
+  const rr=el("div","bs-row");rr.appendChild(el("span","bs-field-label","Text orientation"));
+  const rs=el("div","bs-seg");[[0,"Normal"],[90,"90° clockwise"]].forEach(([v,label])=>{
+    const b=el("button",BS.textRotate===v?"on":"",label);b.type="button";
+    b.addEventListener("click",()=>{BS.textRotate=v;saveBS();buildAdd(true);});rs.appendChild(b);});
+  rr.appendChild(rs);tc.appendChild(rr);
+  const al=el("div","bs-row bs-split");
+  const mkSeg=(key,opts)=>{const s=el("div","bs-seg");
+    opts.forEach(o=>{const b=el("button",BS[key]===o[1]?"on":"",o[0]);b.type="button";
+      b.addEventListener("click",()=>{BS[key]=o[1];saveBS();buildAdd(true);});s.appendChild(b);});return s;};
+  al.appendChild(mkSeg("align",[["Left",-1],["Centre",0],["Right",1]]));
+  al.appendChild(mkSeg("valign",[["Top",-1],["Mid",0],["Bottom",1]]));
+  tc.appendChild(al);
+  tc.appendChild(el("p","note left","Alignment is used by Text box. Compact and rotated text helpers are generated only when text is placed."));
+  p.appendChild(tc);
+  const tt=tiles([specByName("Text"),specByName("Text box")],false);
+  p.appendChild(tt);
+
+  /* whole screen */
   p.appendChild(el("div","hd","Whole screen<hr>"));
   const g=el("div","grid");
   const bg=el("button","btn","Background");
@@ -4100,7 +4487,9 @@ function buildAdd(){
   g.appendChild(bg);
   p.appendChild(g);
   p.appendChild(el("p","note",
-    "Pick one, then press on the display and drag to size it. It starts as a single pixel and cannot go past the edge of the screen. Everything is written into onDraw() as plain Lua and stays editable."));
+    "Everything is written into onDraw() as plain Lua and stays editable. Added lines blink in the code."));
+
+  /* freehand */
   p.appendChild(el("div","hd","Freehand tool<hr>"));
   const t=el("div","tools");
   [["rect","Fill"],["frame","Frame"],["line","Line"],["pixel","Pixel"],["text","Text"]].forEach(x=>{
@@ -4108,6 +4497,7 @@ function buildAdd(){
     b.className="btn tool"+(tool===x[0]?" on":"");
     b.addEventListener("click",()=>{tool=x[0];
       t.querySelectorAll(".btn").forEach(y=>y.classList.remove("on"));b.classList.add("on");
+      if(placing)stopPlacing(true);
       if(mode!=="paint"){
         const pb=document.querySelector('#modes button[data-m="paint"]');
         if(pb)pb.click();
@@ -4116,7 +4506,9 @@ function buildAdd(){
     });
     t.appendChild(b);});
   p.appendChild(t);
-  p.appendChild(el("p","note","Click a tool to draw on the display (Paint mode is selected for you). Text: click, type, Enter."));
+  p.appendChild(el("p","note","Click a tool to draw on the display (Paint mode is selected for you). It uses the colour and opacity above and previews live. Text: click, type, Enter, and it follows the size chosen above."));
+  p.scrollTop=keepScroll;
+  try{window.__bsSync();}catch(e){}
   buildHelpersPanel();}
 let ghostSpec=null,lastSpec=null;
 const placingSpec=()=>lastSpec;
@@ -4194,7 +4586,7 @@ function xyCell(it){
 let picked=null;
 const col=()=>[+$("cr").value|0,+$("cg").value|0,+$("cb").value|0];
 function swatch(){const c=col();$("pvw").style.background=css(c);
-  $("hex").value=hexOf(c);}
+  $("hex").value=hexOf(c);try{if(window.__bsSync)window.__bsSync();}catch(e){}}
 function setPaint(rgb,key){
   $("cr").value=Math.round(rgb[0]);$("cg").value=Math.round(rgb[1]);$("cb").value=Math.round(rgb[2]);
   picked=key||null;swatch();
@@ -4333,20 +4725,19 @@ function paintDown(p,e){
     ted.style.width="160px";
     setTimeout(function(){ted.focus();},30);
     return;}
-  if(tool==="pixel"){addDraw(["screen.setColor("+col().join(",")+")",
+  if(tool==="pixel"){addDraw([colLine(),
     "screen.drawRectF("+p[0]+","+p[1]+",1,1)"]);return;}
   dragFrom=p;grab(e);}
 function paintUp(e){
   if(!dragFrom)return;
   const a=dragFrom,q=px(e),b=clampPt([Math.floor(q[0]),Math.floor(q[1])]);dragFrom=null;
-  const c=col().join(",");
   const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]);
   const w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);
-  if(tool==="line")addDraw(["screen.setColor("+c+")",
+  if(tool==="line")addDraw([colLine(),
     "screen.drawLine("+a[0]+","+a[1]+","+b[0]+","+b[1]+")"]);
-  else if(tool==="frame")addDraw(["screen.setColor("+c+")",
+  else if(tool==="frame")addDraw([colLine(),
     "screen.drawRect("+x+","+y+","+w+","+h+")"]);
-  else addDraw(["screen.setColor("+c+")",
+  else addDraw([colLine(),
     "screen.drawRectF("+x+","+y+","+(w+1)+","+(h+1)+")"]);}
 
 function fnRange(code,name){
@@ -4390,7 +4781,7 @@ window.__swbGetNavBlink=()=>({ranges:__swbNavBlinkRange?( __swbNavBlinkRange.ran
 function __swbNavRangeValid(){return !!(__swbNavBlinkRange&&__swbNavBlinkRange.endLine>=__swbNavBlinkRange.startLine);}
 
 
-function showCodeAddedLines(before,after){
+function showCodeAddedLines(before,after,opts){
   const oldLines=String(before).split("\n"),newLines=String(after).split("\n");
   const added=[];let oi=0;
   for(let ni=0;ni<newLines.length;ni++){
@@ -4411,8 +4802,11 @@ function showCodeAddedLines(before,after){
   __swbNavInner=document.createElement("div");__swbNavInner.className="navhl-in";__swbNavLayer.replaceChildren(__swbNavInner);
   __swbNavBlinkRange={startLine:ranges[0].startLine,endLine:ranges[ranges.length-1].endLine,ranges};__swbNavBlinkOn=true;
   const lh=parseFloat(getComputedStyle(codeEl).lineHeight)||17;
-  codeEl.scrollTop=Math.max(0,ranges[0].startLine*lh);
-  codeEl.focus();codeEl.setSelectionRange(0,0);
+  if(opts&&opts.noFocus){
+    const y=ranges[0].startLine*lh,top=codeEl.scrollTop,vis=codeEl.clientHeight;
+    if(y<top||y>top+vis-lh*2)codeEl.scrollTop=Math.max(0,y-lh*3);}
+  else{codeEl.scrollTop=Math.max(0,ranges[0].startLine*lh);
+    codeEl.focus();codeEl.setSelectionRange(0,0);}
   paintCodeNavHighlight();
   __swbNavBlinkTimer=setInterval(()=>{
     if(!__swbNavRangeValid()){clearCodeNavHighlight();return;}
@@ -4458,10 +4852,12 @@ function insertInFn(code,name,lines){
   const ls=code.lastIndexOf("\n",r.end-1)+1;
   if(/^[ \t]*$/.test(code.slice(ls,r.end)))return code.slice(0,ls)+body+"\n"+code.slice(ls);
   return code.slice(0,r.end)+"\n"+body+"\n"+code.slice(r.end);}
-function addDraw(lines){
-  const code=codeEl.value,next=insertInFn(code,"onDraw",lines);
+function addDraw(lines,fnK){
+  const code=codeEl.value;let base=code;
+  if(fnK)base=withTextFn(code,fnK);
+  const next=insertInFn(base,"onDraw",lines);
   if(next===null){tip("Could not find where onDraw() ends. Fix the script, then try again.");return;}
-  pushUndo(code);codeEl.value=next;onCode(true);}
+  pushUndo(code);codeEl.value=next;onCode(true);blinkAdded(code,next);}
 
 
 /* ==================== SECTION 13 | Logic Engine & Components ==================== */
@@ -4469,7 +4865,7 @@ function addDraw(lines){
 const LG=(function(){
 const view=$("lgview"),world=$("lgworld"),svg=$("lgwires"),SVGNS="http://www.w3.org/2000/svg";
 const SEEN={inN:new Set(),inB:new Set(),outN:new Set(),outB:new Set(),props:new Map()};
-const touch={d1:0,x1:0,y1:0,d2:0,x2:0,y2:0};
+const touch={enabled:true,d1:0,x1:0,y1:0,d2:0,x2:0,y2:0};
 const mkC=()=>({n:new Float64Array(33),b:new Uint8Array(33),nm:new Uint8Array(33),bm:new Uint8Array(33)});
 const EMPTY=mkC();
 const DEF={n:0,b:false,c:EMPTY,v:null,a:null};
@@ -4564,8 +4960,8 @@ def("incomp","Inputs",{name:"Composite Input",icon:"IN",fromGame:false,tags:"com
   eval:n=>{const o=n.s.buf||(n.s.buf=mkC());
     o.n.fill(0);o.b.fill(0);o.nm.fill(0);o.bm.fill(0);
     if(n.p.src==="monitor"){
-      o.n[1]=SW.w;o.n[2]=SW.h;o.n[3]=touch.x1;o.n[4]=touch.y1;o.n[5]=touch.x2;o.n[6]=touch.y2;
-      o.b[1]=touch.d1;o.b[2]=touch.d2;
+      o.n[1]=SW.w;o.n[2]=SW.h;o.n[3]=touch.enabled?touch.x1:0;o.n[4]=touch.enabled?touch.y1:0;o.n[5]=touch.enabled?touch.x2:0;o.n[6]=touch.enabled?touch.y2:0;
+      o.b[1]=touch.enabled?touch.d1:0;o.b[2]=touch.enabled?touch.d2:0;
       for(let i=1;i<=6;i++)o.nm[i]=2;o.bm[1]=2;o.bm[2]=2;}
     return{o:o};},
   body:(n,b)=>{fld(n,b,"Connected To","src","select",{options:[["monitor","Monitor"],["none","Nothing"]],rebuild:true});}});
@@ -5095,6 +5491,7 @@ let pan={x:30,y:30},zoom=0.85,selN=null,selW=null,shown=false,autoOn=true,hadVie
 let propVals=new Map(),syncT=null,api=null,chT=null;
 function changed(){if(api&&api.onChange){clearTimeout(chT);chT=setTimeout(api.onChange,150);}}
 
+let switchingScript=false;
 let activeLua=null,helpers=[],hseq=1;
 function luaNode(){let n=activeLua&&byId.get(activeLua);if(n&&n.type==="lua")return n;
   n=nodes.find(x=>x.type==="lua")||null;activeLua=n?n.id:null;return n;}
@@ -5113,8 +5510,8 @@ function editScript(id,stay){const next=byId.get(id),cur=luaNode();
   if(!next||next.type!=="lua")return;
   if(next!==cur){
     flushBurst();flushHistoryNow();
-    if(cur){cur.p.code=codeEl.value;cur.s.rt=null;}
-    activeLua=next.id;next.s.rt=null;
+    if(cur){cur.p.code=window.__swbTrueSource?window.__swbTrueSource():codeEl.value;}
+    activeLua=next.id;switchingScript=true;
     codeEl.value=String(next.p.code||"");
     skipSync=false;onCode(true);histSync();save();
     if(shown){for(const n of luaNodes())hdrSub(n);refresh(true);}
@@ -5138,7 +5535,7 @@ function structure(){
   while(q.length){const id=q.shift();out.push(byId.get(id));done.add(id);
     for(const t of adj.get(id)){indeg.set(t,indeg.get(t)-1);if(!indeg.get(t))q.push(t);}}
   for(const n of nodes)if(!done.has(n.id))out.push(n);
-  order=out;changed();}
+  order=out;syncMonitorTouch();changed();}
 function connect(a,b){const na=byId.get(a[0]),nb=byId.get(b[0]);
   if(!na||!nb||na===nb)return false;
   const pa=portOf(na,a[1],"out"),pb=portOf(nb,b[1],"in");
@@ -5170,38 +5567,33 @@ const MAINC={IN_N:IN_N,IN_B:IN_B,OUT_N:OUT_N,OUT_B:OUT_B,seen:SEEN};
 function tick(){
   evalGraph(1/60);
   const act=luaNode();
-  for(const n of nodes){if(n.type!=="lua")continue;
-    const main=n===act,rt=main?null:scriptRT(n),C=main?MAINC:rt.ctx;
+  for(const n of order){if(n.type!=="lua")continue;
+    const main=n===act;if(main&&n.p.code!==window.__swbLastCompiledSource&&window.__swbLastCompiledSource!=null)n.p.code=window.__swbLastCompiledSource;const rt=scriptRT(n),C=rt.ctx;if(main)L=rt.L;
     const w=into.get(n.id+"|c");let cin=EMPTY;
     if(w){const s=byId.get(w.a[0]),v=s&&s.o[w.a[1]];if(v&&v.n)cin=v;}
     for(let i=1;i<=32;i++){C.IN_N[i]=cin.n[i];C.IN_B[i]=!!cin.b[i];}
-    if(main)call("onTick");
-    else if(rt.L){const e=callIn(rt.L,"onTick");if(e)rt.err=e;}
+    if(rt.L){const e=callIn(rt.L,"onTick");if(e){rt.err=e;if(main)frameErr=e;}}
+    if(main){for(let i=1;i<=32;i++){IN_N[i]=C.IN_N[i];IN_B[i]=C.IN_B[i];OUT_N[i]=C.OUT_N[i];OUT_B[i]=C.OUT_B[i];}for(const k of ["inN","inB","outN","outB","props"]){SEEN[k].clear();for(const v of C.seen[k]){if(k==="props")SEEN[k].set(...v);else SEEN[k].add(v);}}}
     const o=n.s.out||(n.s.out=mkC());
     for(let i=1;i<=32;i++){o.n[i]=fin(C.OUT_N[i]);o.b[i]=C.OUT_B[i]?1:0;
       o.nm[i]=C.seen.outN.has(i)?1:0;o.bm[i]=C.seen.outB.has(i)?1:0;}
     n.o.c=o;n.o.v=n.id;}}
 
-function videoSource(){
-  const outs=nodes.filter(n=>n.type==="outvid");if(!outs.length)return null;
-  if(running&&evaluated&&outs.every(o=>"v" in o.s)){for(const o of outs){const v=o.s.v;
-      if(typeof v==="string"&&byId.has(v))return v;}
-    return null;}
-  
-  const reaches=(id,k,depth)=>{const w=into.get(id+"|"+k);if(!w||depth>32)return null;
-    const s=byId.get(w.a[0]);if(!s)return null;
-    if(s.type==="lua")return w.a[1]==="v"?s.id:null;
-    if(s.type==="vswb")return reaches(s.id,"v1",depth+1)||reaches(s.id,"v2",depth+1);
-    return null;};
-  for(const o of outs){const r=reaches(o.id,"v",0);if(r)return r;}
-  return null;}
-function videoOn(){if(!nodes.length)return true;const lua=luaNode();
-  return!!lua&&videoSource()===lua.id;}
-
+function videoChain(){
+  const trace=(id,port,seen)=>{const w=into.get(id+"|"+port);if(!w)return [];
+    const n=byId.get(w.a[0]);if(!n||seen.has(n.id))return [];
+    const next=new Set(seen);next.add(n.id);
+    if(n.type==="lua")return [...trace(n.id,"v",next),n.id];
+    if(n.type==="vswb"){const sw=into.get(n.id+"|s"),src=sw&&byId.get(sw.a[0]);return trace(n.id,src&&src.o[sw.a[1]]?"v1":"v2",next);}
+    return [];};
+  for(const n of nodes.filter(n=>n.type==="outvid")){const chain=trace(n.id,"v",new Set());if(chain.length)return chain;}return [];}
+function videoSource(){return videoChain().at(-1)||null;}
+function videoOn(){return !nodes.length||videoChain().includes(activeLua);}
 function drawOther(id){const n=byId.get(id);if(!n||n.type!=="lua")return false;
-  const rt=scriptRT(n);SW.setColor(0,0,0,255);SW.clear();
-  if(rt.L){const e=callIn(rt.L,"onDraw");if(e)rt.err=e;}
-  return true;}
+  const rt=scriptRT(n);SEQ=null;COLC=null;SW.setColor(255,255,255,255);
+  if(rt.L){const e=callIn(rt.L,"onDraw");if(e)rt.err=e;}return true;}
+function compileActive(code){const n=luaNode();const switched=switchingScript;switchingScript=false;
+  if(!n)return {...build(code),switched};n.p.code=code;const rt=scriptRT(n);return {s:rt.L,err:rt.L?"":rt.err,switched};}
 let evaluated=false;
 
 let dsCode=null,dsRes=null;
@@ -5320,8 +5712,8 @@ function wireUp(fresh){
   
   if(!into.has(vid.id+"|v"))connect([lua.id,"v"],[vid.id,"v"]);
   let mon=nodes.find(n=>n.type==="incomp"&&n.p.src!=="none");
-  if(!mon){mon=addNode("incomp",COL.inp,30);add.pins++;}
-  if(!into.has(lua.id+"|c"))connect([mon.id,"o"],[lua.id,"c"]);
+  if(!mon&&fresh){mon=addNode("incomp",COL.inp,30);add.pins++;}
+  if(fresh&&!into.has(lua.id+"|c"))connect([mon.id,"o"],[lua.id,"c"]);
   const nd=needs(det);
   let budget=24;
   for(const kind of ["n","b"]){
@@ -5516,6 +5908,29 @@ function live(root,n){if(!root)return;const d=NT[n.type];
       if(ls.textContent!==s)ls.textContent=s;ls.classList.toggle("bad",!!err);}
     const pe=root.querySelector('[data-live="perr"]');if(pe&&pe.textContent!==(n.err||""))pe.textContent=n.err||"";
     if(n.s.paint)n.s.paint();}}
+// Follow the composite chain without disturbing video or writer inputs.
+function monitorPath(lua){
+  let id=lua&&lua.id,seen=new Set();
+  while(id&&!seen.has(id)){seen.add(id);const w=into.get(id+"|c");if(!w)return {root:id};
+    const src=byId.get(w.a[0]);if(!src)return {};
+    if(src.type==="incomp")return {wire:w,source:src,root:id,attached:src.p.src==="monitor"};
+    if(src.type!=="cwn"&&src.type!=="cwb")return {};id=src.id;}
+  return {};
+}
+function syncMonitorTouch(){const enabled=luaNodes().some(n=>monitorPath(n).attached);
+  if(!enabled){touch.d1=touch.d2=0;}touch.enabled=enabled;
+}
+function setMonitorTouch(enable){const lua=luaNode();if(!lua)return false;const path=monitorPath(lua);
+  if(!enable&&path.attached){lua.p.touchSource=path.source.id;removeWire(path.wire);selW=null;}
+  else if(enable&&!path.attached){
+    if(path.source){path.source.p.src="monitor";structure();}
+    else if(path.root){let mon=byId.get(lua.p.touchSource);if(!mon||mon.type!=="incomp"||mon.p.src!=="monitor")mon=nodes.find(n=>n.type==="incomp"&&n.p.src==="monitor");
+      if(!mon)mon=addNode("incomp",COL.inp,colBottom(COL.inp),{src:"monitor"});
+      if(!connect([mon.id,"o"],[path.root,"c"]))return false;
+    }else return false;
+  }
+  touch.d1=touch.d2=0;syncMonitorTouch();save();render();status();return true;
+}
 function coveredTouch(){const lua=luaNode();if(!lua)return false;
   const m=drivenMask(lua.id,"c",0);return m.nm[3]===1||m.nm[4]===1||m.bm[1]===1;}
 function status(){const el=$("lgstat");if(!el)return;
@@ -5998,9 +6413,11 @@ api={touch:touch,seen:SEEN,tick:tick,prop:prop,videoOn:videoOn,onReload:onReload
   snapshot:snapshot,restore:restore,reset:reset,onHistory:null,
   flushHistory:()=>{clearTimeout(saveT);histCheck();save();},histSync:histSync,skipNextSync:()=>{skipSync=true;},
   channelFor:channelFor,outChannel:outChannel,addReadout:addReadout,linkSources:linkSources,
+  setMonitorTouch:setMonitorTouch,
+  monitorInfo:()=>{const n=luaNode();if(!n)return {attached:false,over:[]};let id=n.id,seen=new Set(),attached=false;while(!seen.has(id)){seen.add(id);const w=into.get(id+"|c"),src=w&&byId.get(w.a[0]);if(!src)break;if(src.type==="incomp"){attached=src.p.src==="monitor";break;}if(src.type!=="cwn"&&src.type!=="cwb")break;id=src.id;}const m=drivenMask(n.id,"c",0),over=[];if(attached){for(let i=1;i<=6;i++)if(m.nm[i]===1)over.push("Number "+i);for(let i=1;i<=2;i++)if(m.bm[i]===1)over.push("Boolean "+i);}return {attached,over};},
   coveredTouch:coveredTouch,onChange:null,get selected(){return selN;},
   codeChanged:codeChanged,show:show,hide:hide,refresh:refresh,
-  videoSource:videoSource,drawOther:drawOther,editScript:editScript,onShowHelpers:null,
+  videoSource:videoSource,videoChain:videoChain,compileActive:compileActive,drawOther:drawOther,editScript:editScript,onShowHelpers:null,
   get activeId(){const n=luaNode();return n?n.id:null;},
   scripts:()=>luaNodes().map(n=>({id:n.id,name:luaName(n),active:n===luaNode()})),
   scriptName:id=>{const n=byId.get(id);return n?luaName(n):"";},
@@ -10789,20 +11206,23 @@ LG.onChange=()=>{if(!placing)buildAdd();syncScripts();syncPlaytest();
 
 function reload(){
   autoScale();
-  for(let i=1;i<=32;i++){OUT_N[i]=0;OUT_B[i]=false;}
-  setErr("");tick=0;SW.mapKey="";
+  setErr("");SW.mapKey="";
   LG.primeProps();
   try{if(window.__swbExpandFolds)window.__swbExpandFolds();}catch(e){}
   const compiledSource=window.__swbTrueSource?window.__swbTrueSource():codeEl.value;
   window.__swbLastCompiledSource=compiledSource;
-  const r=build(compiledSource);
+  const r=LG.compileActive(compiledSource);
   if(r.err){L=null;loadErr=r.err;setErr(r.err);LG.onReload(false);}
-  else{L=r.s;loadErr="";running=true;frameErr="";LG.onReload(true);LG.tick();tick=1;}
+  else{L=r.s;loadErr="";frameErr="";if(!r.switched){running=true;LG.onReload(true);LG.tick();tick=1;}}
   status();}
 let loadErr="",vidWas="";
 
 function drawPass(){
   renderMove=null;
+  {const hs=window.__swbLastCompiledSource||codeEl.value;
+   if(hs!==HIDE_SRC){HIDE_SRC=hs;HIDE_LN=null;
+     if(hs.indexOf("drawTextScaled")>=0){const r=fnRange(hs,"drawTextScaled");
+       if(r){const ln=i=>(hs.slice(0,i).match(/\n/g)||[]).length+1;HIDE_LN=[ln(r.start),ln(r.end)];}}}}
   if(drag&&ghost&&mode==="pick"){
     const anchor=byId(drag.id),selected=selItems(),movable=selected.filter(canMove);
     if(anchor&&movable.some(it=>it.id===anchor.id)){
@@ -10812,7 +11232,7 @@ function drawPass(){
   }
   ITEMS=[];SEQ=Object.create(null);COLC=Object.create(null);
   CURCOL=[255,255,255,255];CURKEY="255,255,255";CURCL=-1;CURCQ=0;
-  SW.setColor(0,0,0,255);SW.clear();call("onDraw");SEQ=null;
+  SW.setColor(255,255,255,255);call("onDraw");SEQ=null;
   mapItems();}
 
 const TICK_MS=1000/60;
@@ -10829,19 +11249,14 @@ function frame(now){requestAnimationFrame(frame);
   lastDraw=now;
   if(!running)frameErr="";
   
-  const vsrc=LG.videoSource(),act=LG.activeId,other=!!(vsrc&&act&&vsrc!==act);
+  const chain=LG.videoChain(),act=LG.activeId,other=chain.length>0&&!chain.includes(act),vsrc=chain.at(-1);
   const vk=other?vsrc:"";
-  if(vk!==vidWas){vidWas=vk;const vn=$("vidnote");vn.hidden=!other;
-    if(other){$("vidname").textContent=LG.scriptName(vsrc);setSel([]);}}
-  if(other){const t0=performance.now();LG.drawOther(vsrc);ITEMS=[];drawMs=performance.now()-t0;perfPush("draw",drawMs);}
-  else if(L){const t0=performance.now();
-    drawPass();drawMs=performance.now()-t0;perfPush("draw",drawMs);
-    if(pendingOp){
-      for(let i=ITEMS.length-1;i>=0;i--)if(ITEMS[i].op===pendingOp){setSel([ITEMS[i].id]);break;}
-      pendingOp=null;}
-    if(pendingTable){const nm=pendingTable+"[";
-      const ids=ITEMS.filter(i=>i.site&&i.site.args.some(a=>a.t.indexOf(nm)===0)).map(i=>i.id);
-      if(ids.length)setSel(ids);pendingTable=null;}}
+  if(vk!==vidWas){vidWas=vk;const vn=$("vidnote");vn.hidden=!other;if(other){$("vidname").textContent=LG.scriptName(vsrc);setSel([]);}}
+  const t0=performance.now();SW.setColor(0,0,0,255);SW.clear();ITEMS=[];SEQ=null;
+  for(const id of (chain.length?chain:(!act?[null]:[]))){if(id===act&&L)drawPass();else if(id)LG.drawOther(id);else if(L)drawPass();}
+  drawMs=performance.now()-t0;perfPush("draw",drawMs);
+  if(pendingOp){for(let i=ITEMS.length-1;i>=0;i--)if(ITEMS[i].op===pendingOp){setSel([ITEMS[i].id]);break;}pendingOp=null;}
+  if(pendingTable){const nm=pendingTable+"[";const ids=ITEMS.filter(i=>i.site&&i.site.args.some(a=>a.t.indexOf(nm)===0)).map(i=>i.id);if(ids.length)setSel(ids);pendingTable=null;}
   const wantErr=loadErr||frameErr;
   if(wantErr!==lastErr){setErr(wantErr);status();}
   const n=SW.buf.length;
@@ -13274,7 +13689,8 @@ $("size").addEventListener("change",()=>{
   sizeWas=$("size").value;autoScaleAnimated();SW.mapKey="";});
 addEventListener("resize",autoScale);
 if(window.ResizeObserver){let rt=null;
-  new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(autoScale,40);}).observe($("side"));}
+  const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(autoScale,40);});
+  for(const id of ["side","stage","stagebar","tiphint","vidnote"])ro.observe($(id));}
 
 
 /* ==================== SECTION 25 | Input / Output Inspector ==================== */
@@ -13651,8 +14067,12 @@ $("run").addEventListener("click",()=>{running=!running;status();});
 
 function syncScripts(){const s=$("scriptsel"),list=LG.scripts();
   $("scriptpick").hidden=list.length<2;
-  const sig=list.map(x=>x.id+":"+x.name+":"+x.active).join("|");
+  const tabs=$("luaProjectTabs");
+  const sig=JSON.stringify(list.map(x=>[x.id,x.name,x.active]));
   if(s.dataset.sig===sig)return;s.dataset.sig=sig;s.innerHTML="";
+  if(tabs){$("luaScriptRow").hidden=list.length<2;tabs.replaceChildren();
+  for(const x of list){const b=document.createElement("button");b.type="button";b.className="lua-project-tab"+(x.active?" active":"");b.setAttribute("role","tab");b.setAttribute("aria-selected",String(x.active));b.textContent=x.name;b.title="Edit "+x.name;b.onclick=()=>LG.editScript(x.id,true);tabs.appendChild(b);}
+  const active=tabs.querySelector(".active");if(active){const left=active.offsetLeft-tabs.offsetLeft;if(left<tabs.scrollLeft)tabs.scrollLeft=left;else if(left+active.offsetWidth>tabs.scrollLeft+tabs.clientWidth)tabs.scrollLeft=left+active.offsetWidth-tabs.clientWidth;} }
   for(const x of list){const o=document.createElement("option");o.value=x.id;o.textContent=x.name;o.selected=x.active;s.appendChild(o);}}
 $("scriptsel").addEventListener("change",()=>LG.editScript($("scriptsel").value,true));
 $("videdit").addEventListener("click",()=>{const v=LG.videoSource();if(v)LG.editScript(v,true);});
@@ -14448,7 +14868,7 @@ function renderHL(){const v=codeEl.value,dk=(window.__swbDecorateKey?window.__sw
     codeEl.scrollTop=keep;
     codeEl.dispatchEvent(new Event("input",{bubbles:true}));
     hideTip();closeList();
-    tip("Fixed: "+p.fix.label.replace(/^./,c=>c.toLowerCase())+". Undo brings it back.");
+    // Quick fixes are silent; only unresolved diagnostics are displayed.
     setTimeout(diagnostics,30);}
   function sevIcon(sev){return sev==="error"?'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8"/></svg>'
     :sev==="warning"?'<svg viewBox="0 0 16 16"><path d="M8 2.2 14.6 13.6H1.4z"/><path d="M8 6.4v3.4M8 11.6v.2"/></svg>'
@@ -14711,6 +15131,7 @@ function build(){
     settingCheck("acTypingAnimation",S.acTypingAnimation,"Autocomplete insertion animation","Type accepted completion characters rapidly into the editor.")+settingCheck("foldAnimation",S.foldAnimation,"Fold transitions","Animate code lines when folding or unfolding blocks.")+ 
     settingCheck("smoothScroll",S.smoothScroll,"Smooth scrolling","Use eased scrolling when navigating to code and dragging the minimap.")+ 
     settingCheck("smoothZoom",S.smoothZoom,"Smooth zoom","Animate code-editor text zoom and Logic workspace zoom, including Fit.")+ 
+    (document.getElementById("swb-ai-open")?.classList.contains("sai-visible")?settingCheck("aiMotion",localStorage.getItem("swb-ai-motion-v1")!=="off","ScreenBench AI animations","Animate AI messages, progress indicators, and changed lines in the editor."):"")+ 
     '<p class="st-note">These options affect workspace and editor motion. System reduced-motion preferences always take priority.</p></div></details>';
   h+='<details class="st-group"><summary><span class="st-group-icon">◉</span><span><b>Syntax colours</b><small>Customize token colours and formatting</small></span><i>⌄</i></summary><div class="st-group-body"><pre class="st-code" id="st-prev">'+lua2html(SAMPLE_CODE)+"</pre>"+
     '<p class="st-note">Changes are saved for <b>'+th.name+"</b> only. Click a swatch to pick a colour.</p>";
@@ -15010,6 +15431,10 @@ requestAnimationFrame(frame);
     '<div class="proj-acts"><button type="button" class="proj-btn" id="projDup" title="Duplicate this project" aria-label="Duplicate this project"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.8"/><path d="M15.5 6.5v-1A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h1"/></svg></button>'+
     '<button type="button" class="proj-btn add" id="projAdd" title="New blank project" aria-label="New blank project"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>';
   dockL.insertBefore(bar,dockL.firstChild);
+  const luaRow=document.createElement("div");luaRow.id="luaScriptRow";luaRow.hidden=true;
+  luaRow.innerHTML='<span class="lua-row-label">Lua scripts</span><div id="luaProjectTabs" role="tablist" aria-label="Lua scripts in active project"></div>';
+  bar.after(luaRow);
+  $("scriptsel").dataset.sig="";syncScripts();
   const tabsEl=bar.querySelector("#projTabs");
   let renaming=null;
 
@@ -15502,10 +15927,6 @@ requestAnimationFrame(frame);
     back.addEventListener("click",()=>go(cur-1));
     skip.addEventListener("click",close);
     dots.forEach((d,i)=>d.addEventListener("click",()=>go(i)));
-    {const st=$q(".tr-stage");let sx=0,sy=0,t0=0,on=false;
-     st.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest("input,label,button"))return;on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
-     st.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-       if(Date.now()-t0<700&&Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6){if(dx<0){cur===N-1?close():go(cur+1);}else go(cur-1);}},{passive:true});}
     go(0);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{bg.classList.add("on");next.focus({preventScroll:true});}));
   }
@@ -16086,6 +16507,7 @@ requestAnimationFrame(frame);
     const created=ensureLessonProject(fresh);
     if(created===null)return;
     if(created)fresh=true;
+    if(LG.monitorInfo().attached)LG.setMonitorTouch(false);
     if(!GT.el)buildUI();
     GT.on=true;GT.holes=[];GT.el.hidden=false;
     requestAnimationFrame(()=>GT.el.classList.add("on"));
@@ -16856,6 +17278,267 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+</script>
+<!-- ScreenBench AI optional integration: existing UI remains unchanged when no bridge is available. -->
+<style>
+
+
+/* AI project workspace: consistent with the native ScreenBench palette */
+.sai-window{animation:sai-enter .24s cubic-bezier(.2,.8,.2,1) both}
+.sai-projectbar{display:flex;gap:7px;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line2);background:var(--sunk)}
+.sai-tabs{display:flex;gap:5px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
+.sai-tab{flex:none;display:flex;align-items:center;gap:8px;max-width:210px;padding:8px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dim);cursor:pointer;font:12px var(--ui)}
+.sai-tab:hover{background:var(--panel);color:var(--ink)}
+.sai-tab.active{background:var(--accent-bg);border-color:color-mix(in srgb,var(--accent) 55%,var(--line2));color:var(--accent)}
+.sai-tab-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sai-tab-x{font-size:16px;line-height:1;color:var(--dim);border-radius:3px;padding:0 2px}
+.sai-tab-x:hover{color:var(--ink);background:var(--line2)}
+.sai-tab-add{flex:none;border:1px solid var(--line2);border-radius:7px;background:var(--panel);color:var(--dim);cursor:pointer;padding:7px 10px;font:11px var(--ui)}
+.sai-tab-add:hover{border-color:var(--accent);color:var(--accent)}
+
+.sai-history .sai-msg{animation:sai-message .22s ease both}
+.sai-track-fill{position:relative;overflow:hidden}
+.sai-track-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff60,transparent);animation:sai-shimmer 1.4s linear infinite}
+.sai-window.sai-still,.sai-window.sai-still .sai-msg{animation:none!important;transition:none!important}
+.sai-window.sai-still .sai-track-fill::after{animation:none!important;display:none}
+body.sai-no-motion .sai-change-line{animation:none!important;opacity:.7}
+@keyframes sai-enter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes sai-message{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes sai-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-width:650px){.sai-projectbar{padding:6px}.sai-tab{max-width:150px;padding:7px}.sai-tab-add{padding:7px}}
+@media(prefers-reduced-motion:reduce){.sai-window,.sai-history .sai-msg,.sai-track-fill::after{animation:none!important}}
+
+
+/* AI project inline rename, matching the editor's pencil action */
+.sai-tab{position:relative;min-width:0}
+.sai-tab-edit,.sai-tab-x{border:0;background:transparent;color:var(--dim);cursor:pointer;flex:none;line-height:1;padding:3px 4px;border-radius:4px}
+.sai-tab-edit{font-size:14px;opacity:.65}
+.sai-tab:hover .sai-tab-edit,.sai-tab.active .sai-tab-edit{opacity:1}
+.sai-tab-edit:hover,.sai-tab-x:hover{color:var(--accent);background:var(--line2)}
+.sai-tab-edit-input{min-width:80px;max-width:145px;width:130px;padding:3px 5px;border:1px solid var(--accent);border-radius:4px;background:var(--sunk);color:var(--ink);font:12px var(--ui)}
+.sai-entry .sai-generate{display:inline-flex!important;align-items:center;justify-content:center;flex:none;visibility:visible!important;opacity:1}
+.sai-entry .sai-generate:disabled{opacity:.6}
+/* Native-style AI controls */
+.sai-rename{background:transparent}
+.sai-footer-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sai-hint{white-space:nowrap}
+.sai-foot{flex-wrap:wrap}
+.sai-mode{gap:7px;flex-wrap:wrap}
+.sai-mode label{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border:1px solid var(--line2);border-radius:7px;background:var(--sunk);color:var(--dim);transition:border-color .18s,background .18s}
+.sai-mode label:has(input:checked){border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.sai-mode input{margin:0}
+.sai-generate{min-width:130px;min-height:45px;box-shadow:0 2px 10px #0003}
+.sai-btn.primary:hover{filter:brightness(1.12)}
+.sai-tab-add:focus-visible,.sai-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#swb-ai-open.sai-working{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
+#swb-ai-open.sai-working::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:sai-working 1s infinite alternate}
+@keyframes sai-working{to{opacity:.2}}
+body.sai-no-motion #swb-ai-open.sai-working::after{animation:none}
+@media(max-width:650px){.sai-hint{width:100%}.sai-footer-tools{width:100%;justify-content:flex-start}.sai-generate{width:100%}}
+
+/* AI generation activity and editor change highlighting */
+.sai-progress{margin:10px 0 2px;border:1px solid var(--line2);border-radius:10px;padding:13px;background:var(--panel)}
+.sai-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink)}
+.sai-elapsed{font:11px var(--mono);color:var(--dim);white-space:nowrap}
+.sai-progress-head strong{color:var(--accent);font:600 11px var(--mono)}
+.sai-track{height:5px;background:var(--line2);border-radius:9px;overflow:hidden;margin:11px 0 9px}
+.sai-track-fill{height:100%;width:5%;border-radius:9px;background:var(--accent);transition:width .45s ease}
+.sai-log{max-height:120px;overflow:auto;font:10.5px/1.6 var(--mono);color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.sai-live-note{font-size:10.5px;color:var(--faint);margin-top:7px}
+.sai-ai-guide{margin:10px 0 0;padding:12px;border:1px solid var(--line2);border-radius:9px;background:var(--accent-bg);font-size:12px;line-height:1.5;color:var(--ink)}
+.sai-ai-guide b{color:var(--accent)}
+.sai-ai-guide button{margin-top:7px;background:var(--sunk);border:1px solid var(--accent);color:var(--accent);padding:6px 11px;border-radius:6px;cursor:pointer}
+.sai-change-overlay{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.sai-change-line{position:absolute;left:0;right:0;height:var(--edlh,17px);background:rgba(122,167,204,.18);border-left:3px solid var(--accent);animation:sai-flash 1s ease-in-out 5}
+@keyframes sai-flash{0%,100%{opacity:.15}45%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sai-change-line{animation:none;opacity:.7}}
+
+#swb-ai-open{display:none;align-items:center;gap:7px;border-color:color-mix(in srgb,var(--accent) 65%,var(--line2));color:var(--accent)}
+#swb-ai-open.sai-visible{display:inline-flex}
+.sai-backdrop{position:fixed;inset:0;z-index:1800;background:#020508bb;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.sai-window{width:min(980px,96vw);height:min(780px,92vh);min-height:360px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 24px 75px #000b;overflow:hidden;color:var(--ink)}
+.sai-head{padding:15px 19px;border-bottom:1px solid var(--line2);display:flex;gap:12px;align-items:center}
+.sai-brand{font-size:17px;font-weight:650;color:var(--ink)}.sai-sub{font-size:11px;color:var(--dim);margin-top:3px}.sai-grow{flex:1}
+.sai-pill{font-size:11px;padding:5px 9px;border:1px solid var(--line2);border-radius:99px;color:var(--accent)}
+.sai-close{background:transparent;border:0;color:var(--dim);font-size:23px;cursor:pointer}
+.sai-history{flex:1;overflow:auto;padding:22px max(20px,calc((100% - 780px)/2));display:flex;flex-direction:column;gap:15px;min-height:0}
+.sai-msg{padding:13px 16px;border-radius:12px;border:1px solid var(--line2);font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.sai-msg.user{align-self:flex-end;background:var(--accent-bg);max-width:88%}.sai-msg.assistant{align-self:stretch;background:var(--sunk)}
+.sai-msg h4{font-size:12px;margin:0 0 8px;color:var(--accent)}.sai-msg p{margin:6px 0}
+.sai-code{font:11px/1.45 var(--mono);white-space:pre;overflow:auto;max-height:240px;background:#080b0e;padding:12px;border-radius:7px;border:1px solid var(--line);margin-top:10px}
+.sai-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sai-btn{background:var(--sunk);border:1px solid var(--line2);border-radius:7px;color:var(--ink);padding:8px 12px;cursor:pointer;font-size:12px}.sai-btn:hover{border-color:var(--accent)}.sai-btn.primary{background:var(--accent);color:var(--accent-ink);font-weight:650}
+.sai-compose{padding:14px 20px 18px;border-top:1px solid var(--line2);background:var(--panel)}.sai-mode{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--dim);margin-bottom:10px}.sai-mode label{cursor:pointer}.sai-mode input{accent-color:var(--accent)}
+.sai-entry{display:flex;gap:10px;align-items:flex-end}.sai-prompt{flex:1;min-height:76px;max-height:190px;resize:vertical;background:var(--sunk);border:1px solid var(--line2);border-radius:10px;padding:12px;font:13px/1.5 var(--ui);color:var(--ink);outline:none}.sai-prompt:focus{border-color:var(--accent)}
+.sai-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--faint);margin-top:8px}
+.sai-intro{max-width:540px;margin:auto;text-align:center}.sai-intro h2{color:var(--ink);font-size:23px;margin:0 0 8px}.sai-intro p{color:var(--dim);font-size:13px;line-height:1.6}
+.sai-notice{max-width:440px;height:auto;min-height:0;padding:24px}.sai-notice h2{font-size:20px;margin:0 0 10px}.sai-notice p{font-size:13px;line-height:1.6;color:var(--dim)}
+@media(max-width:650px){.sai-backdrop{padding:5px}.sai-window{width:100%;height:98vh}.sai-head{padding:10px}.sai-history{padding:12px}.sai-compose{padding:10px}.sai-entry{flex-direction:column;align-items:stretch}}
+</style>
+<style>
+.sai-power-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:5px 14px;background:rgba(18,27,38,.6);border-bottom:1px solid rgba(120,140,160,.2)}
+.sai-power-btn{min-width:92px}.sai-power-btn.sai-power-off{opacity:.65}.sai-power-state{font-size:11px;opacity:.72}
+</style>
+<script>
+(function(){
+'use strict';
+const ENDPOINT='http://127.0.0.1:8765';
+let detected=false, model='', history=[], busy=false, modal=null, noticeShown=false;
+const PROJECT_KEY='swb-ai-projects-v1', MOTION_KEY='swb-ai-motion-v1';
+const makeProject=(title='New project')=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,messages:[],history:[],draft:'',mode:'new',lastCode:'',updated:Date.now()});
+let projects=[],activeProject='',aiMotion=true;
+try{const stored=JSON.parse(localStorage.getItem(PROJECT_KEY)||'null');if(stored&&Array.isArray(stored.projects)){
+ projects=stored.projects.filter(p=>p&&typeof p.id==='string'&&Array.isArray(p.messages)).slice(0,24).map(p=>({id:p.id,title:String(p.title||'New project').slice(0,70),messages:p.messages.slice(-60),history:Array.isArray(p.history)?p.history.slice(-20):[],draft:String(p.draft||'').slice(0,12000),mode:p.mode==='edit'?'edit':'new',lastCode:String(p.lastCode||'').slice(0,40000),updated:Number(p.updated)||Date.now()}));activeProject=stored.active||'';
+ }}catch(e){}
+if(!projects.length)projects=[makeProject()];if(!projects.some(p=>p.id===activeProject))activeProject=projects[0].id;
+try{aiMotion=localStorage.getItem(MOTION_KEY)!=='off'}catch(e){}
+const currentProject=()=>projects.find(p=>p.id===activeProject)||projects[0];
+function saveProjects(){try{localStorage.setItem(PROJECT_KEY,JSON.stringify({active:activeProject,projects:projects.map(p=>({...p,messages:p.messages.slice(-60),history:p.history.slice(-20)}))}))}catch(e){console.warn('AI projects could not be saved:',e)}}
+function setMotion(enabled){aiMotion=!!enabled;try{localStorage.setItem(MOTION_KEY,aiMotion?'on':'off')}catch(e){}document.body.classList.toggle('sai-no-motion',!aiMotion);modal?.querySelector('.sai-window')?.classList.toggle('sai-still',!aiMotion)}
+ document.addEventListener('change',e=>{if(e.target?.id==='st-aiMotion')setMotion(e.target.checked)});
+setMotion(aiMotion);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+async function api(path,options){const response=await fetch(ENDPOINT+path,{...options,signal:AbortSignal.timeout(options?30000:6000)});const data=await response.json();if(!response.ok)throw Error(data.error||'Bridge error');return data;}
+function openModal(){if(!detected)return;if(modal){modal.hidden=false;modal.style.display='flex';return;}modal=el('div','sai-backdrop');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','ScreenBench AI');const win=el('div','sai-window');modal.append(win);document.body.append(modal);
+ const head=el('div','sai-head'),name=el('div'),title=el('div','sai-brand','ScreenBench AI'),sub=el('div','sai-sub','Local Ollama assistant · '+model);name.append(title,sub);const grow=el('div','sai-grow'),pill=el('div','sai-pill','● Connected'),close=el('button','sai-close','×');close.title='Hide AI panel (generation continues)';close.onclick=()=>{persistCurrent();modal.hidden=true;modal.style.display='none'};head.append(name,grow,pill,close);win.append(head);
+ const projectbar=el('div','sai-projectbar'),tabs=el('div','sai-tabs'),addTab=el('button','sai-tab-add','+ New project');
+ addTab.title='Create a separate AI project';
+ projectbar.append(tabs,addTab);win.append(projectbar);setMotion(aiMotion);
+ const powerWrap=el('div','sai-power-row'),powerBtn=el('button','sai-btn sai-power-btn','⏻ AI On'),powerStatus=el('span','sai-power-state','AI enabled');
+ powerBtn.type='button';powerBtn.title='Power AI generation on or off (does not uninstall Ollama)';powerWrap.append(powerBtn,powerStatus);win.append(powerWrap);
+ let powerEnabled=true;
+ function setPowerUI(enabled){powerEnabled=enabled;powerBtn.textContent=enabled?'⏻ AI On':'⏻ AI Off';powerBtn.classList.toggle('sai-power-off',!enabled);powerStatus.textContent=enabled?'AI enabled':'AI paused';send.disabled=!enabled||busy;}
+ powerBtn.onclick=async()=>{powerBtn.disabled=true;try{const r=await api('/api/power',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!powerEnabled})});setPowerUI(r.power)}catch(e){alert('AI power: '+e.message)}finally{powerBtn.disabled=false}};
+ api('/api/status').then(r=>setPowerUI(r.power!==false)).catch(()=>{});
+ const messages=el('div','sai-history');win.append(messages);
+ const compose=el('div','sai-compose'),modebar=el('div','sai-mode');const newLabel=el('label'),newRadio=el('input');newRadio.type='radio';newRadio.name='sai-mode';newRadio.value='new';newRadio.checked=true;newLabel.append(newRadio,' New script');const editLabel=el('label'),editRadio=el('input');editRadio.type='radio';editRadio.name='sai-mode';editRadio.value='edit';editLabel.append(editRadio,' Modify current script');modebar.append(newLabel,editLabel);compose.append(modebar);
+ const entry=el('div','sai-entry'),input=el('textarea','sai-prompt');input.placeholder='Describe a Stormworks Lua display, ask for changes, or add features…';input.setAttribute('aria-label','AI prompt');const send=el('button','sai-btn primary sai-generate','Generate');send.type='button';entry.append(input,send);compose.append(entry);const foot=el('div','sai-foot'),hint=el('span','sai-hint','Enter: new line · Ctrl+Enter: send'),tools=el('div','sai-footer-tools'),clear=el('button','sai-btn','New chat'),saveEditor=el('button','sai-btn','Save snapshot'),restoreEditor=el('button','sai-btn','Restore snapshot');tools.append(saveEditor,restoreEditor,clear);foot.append(hint,tools);compose.append(foot);win.append(compose);
+ function persistCurrent(){const p=currentProject();p.draft=input.value;p.mode=editRadio.checked?'edit':'new';p.history=history.slice(-20);p.updated=Date.now();saveProjects()}
+ function renameProject(p){
+  if(!p||busy)return;
+  const tab=Array.from(tabs.children).find(node=>node.dataset.projectId===p.id);
+  if(!tab||tab.querySelector('.sai-tab-edit-input'))return;
+  const label=tab.querySelector('.sai-tab-name'),edit=tab.querySelector('.sai-tab-edit');
+  const field=el('input','sai-tab-edit-input');field.type='text';field.maxLength=70;field.value=p.title;field.setAttribute('aria-label','Project name');
+  label.replaceWith(field);edit.hidden=true;field.focus();field.select();
+  let done=false;
+  const finish=save=>{if(done)return;done=true;const value=field.value.trim();if(save&&value){p.title=value;saveProjects()}renderTabs()};
+  field.addEventListener('click',e=>e.stopPropagation());
+  field.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();finish(true)}else if(e.key==='Escape'){e.preventDefault();finish(false)}});
+  field.addEventListener('blur',()=>finish(true));
+ }
+ function renderTabs(){tabs.replaceChildren();for(const p of projects){const tab=el('div','sai-tab'+(p.id===activeProject?' active':''));tab.dataset.projectId=p.id;tab.title=p.title;const label=el('span','sai-tab-name',p.title),edit=el('button','sai-tab-edit','✎'),x=el('button','sai-tab-x','×');edit.type='button';edit.title='Rename project';edit.setAttribute('aria-label','Rename '+p.title);edit.onclick=e=>{e.stopPropagation();renameProject(p)};x.type='button';x.title='Close project';x.onclick=e=>{e.stopPropagation();if(busy)return;if(p.messages.length&&!confirm('Close "'+p.title+'"? Its saved conversation will be removed.'))return;projects=projects.filter(item=>item.id!==p.id);if(!projects.length)projects=[makeProject()];if(activeProject===p.id)activeProject=projects[0].id;saveProjects();loadProject()};tab.append(label,edit,x);tab.ondblclick=e=>{if(!e.target.closest('button'))renameProject(p)};tab.onclick=()=>{if(busy||p.id===activeProject)return;persistCurrent();activeProject=p.id;saveProjects();loadProject()};tabs.append(tab)}}
+ function recordMessage(role,text,code='',valid=false){const p=currentProject();p.messages.push({role,text:String(text||'').slice(0,18000),code:String(code||'').slice(0,40000),valid:!!valid});p.messages=p.messages.slice(-60);saveProjects()}
+ function showSavedMessage(item){const node=add(item.role,item.text);if(item.code){node.append(el('pre','sai-code',item.code));const actions=el('div','sai-actions'),copy=el('button','sai-btn','Copy Lua');copy.onclick=()=>navigator.clipboard.writeText(item.code);actions.append(copy);if(item.valid){const apply=el('button','sai-btn primary','Update Lua');apply.onclick=()=>applyCode(item.code);actions.append(apply)}node.append(actions)}return node}
+ function loadProject(){const p=currentProject();history=p.history.slice();input.value=p.draft||'';newRadio.checked=p.mode!=='edit';editRadio.checked=p.mode==='edit';messages.replaceChildren();if(p.messages.length){for(const item of p.messages)showSavedMessage(item)}else intro();renderTabs();messages.scrollTop=messages.scrollHeight;updateSendLabel()}
+ function updateSendLabel(){if(!busy){send.textContent='Generate';send.title=editRadio.checked?'Generate a revised Lua script for review':'Generate a new Lua script for review';send.hidden=false;send.style.display='inline-flex'}}
+ addTab.onclick=()=>{if(busy)return;persistCurrent();if(projects.length>=24){alert('Maximum 24 AI projects. Close an old tab first.');return}const p=makeProject('Project '+(projects.length+1));projects.push(p);activeProject=p.id;saveProjects();loadProject();input.focus()};
+ input.addEventListener('input',()=>{currentProject().draft=input.value;saveProjects()});
+ newRadio.onchange=editRadio.onchange=()=>{persistCurrent();updateSendLabel()};
+ saveEditor.onclick=()=>{const editor=document.getElementById('code');if(!editor)return;currentProject().lastCode=editor.value;saveProjects();saveEditor.textContent='Snapshot saved ✓';setTimeout(()=>saveEditor.textContent='Save editor snapshot',1600)};restoreEditor.onclick=()=>{const code=currentProject().lastCode;if(!code){alert('No editor snapshot saved for this AI project.');return}applyCode(code)};
+ function intro(){messages.replaceChildren();const box=el('div','sai-intro');box.append(el('h2','','What would you like to build?'),el('p','','Generate a new Stormworks Lua display, or modify the script already open in ScreenBench. Use multiple lines and follow-up requests, just like a chat. Review code before applying it.'));messages.append(box)}
+ function add(role,text){if(messages.querySelector('.sai-intro'))messages.replaceChildren();const node=el('div','sai-msg '+role,text);messages.append(node);messages.scrollTop=messages.scrollHeight;return node}
+ function blinkChangedLines(before,after,editor){
+  const oldLines=before.split('\n'),newLines=after.split('\n');
+  let first=0;while(first<oldLines.length&&first<newLines.length&&oldLines[first]===newLines[first])first++;
+  let tail=0;while(tail<oldLines.length-first&&tail<newLines.length-first&&oldLines[oldLines.length-1-tail]===newLines[newLines.length-1-tail])tail++;
+  const count=Math.max(0,newLines.length-first-tail);if(!count)return;
+  const wrap=editor.closest('.edwrap');if(!wrap)return;
+  wrap.querySelector('.sai-change-overlay')?.remove();
+  const overlay=el('div','sai-change-overlay');wrap.append(overlay);
+  const lineHeight=parseFloat(getComputedStyle(editor).lineHeight)||17;
+  const topPadding=parseFloat(getComputedStyle(editor).paddingTop)||12;
+  const draw=()=>{if(!overlay.isConnected)return;overlay.replaceChildren();
+    const start=Math.max(first,Math.floor((editor.scrollTop-topPadding)/lineHeight));
+    const end=Math.min(first+count,Math.ceil((editor.scrollTop+editor.clientHeight)/lineHeight)+1);
+    for(let i=start;i<end&&i<start+160;i++){
+      const marker=el('div','sai-change-line');marker.style.top=(topPadding+i*lineHeight-editor.scrollTop)+'px';overlay.append(marker);
+    }
+  };
+  editor.scrollTop=Math.max(0,first*lineHeight-editor.clientHeight/3);
+  draw();editor.addEventListener('scroll',draw,{passive:true});
+  setTimeout(()=>{editor.removeEventListener('scroll',draw);overlay.remove()},5200);
+ }
+ function applyCode(code){const editor=document.getElementById('code');if(!editor)return alert('Code editor unavailable');if(editor.value && !confirm('Replace the current editor script with the generated Lua? You can undo if supported by the editor.'))return;const before=editor.value;currentProject().lastCode=code;saveProjects();editor.focus();editor.value=code;if(aiMotion)blinkChangedLines(before,code,editor);editor.dispatchEvent(new Event('input',{bubbles:true}));editor.dispatchEvent(new Event('change',{bubbles:true}));close.click()}
+ async function submit(){const prompt=input.value.trim();if(!prompt||busy||!powerEnabled)return;busy=true;send.disabled=true;send.textContent='Generating…';document.getElementById('swb-ai-open')?.classList.add('sai-working');input.value='';const projectAtSubmit=currentProject();recordMessage('user',prompt);add('user',prompt);const msg=add('assistant','');const activity=el('div','sai-progress');
+ const activityHead=el('div','sai-progress-head'),phaseLabel=el('span','','Preparing request'),pctLabel=el('strong','','5%'),elapsedLabel=el('span','sai-elapsed','Elapsed 00:00');activityHead.append(phaseLabel,elapsedLabel,pctLabel);
+ const track=el('div','sai-track'),fill=el('div','sai-track-fill');track.append(fill);
+ const liveLog=el('pre','sai-log','Waiting for AI engine…');activity.append(activityHead,track,liveLog,el('div','sai-live-note','Live generation log · progress is an estimate based on engine activity'));msg.append(activity);const mode=editRadio.checked?'edit':'new';const editor=document.getElementById('code');try{const job=await api('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,mode,code:mode==='edit'&&editor?editor.value:'',history:history.slice(-4)})});let result;const generationStarted=Date.now(),generationLimit=30*60*1000;
+ const formatElapsed=()=>{const seconds=Math.floor((Date.now()-generationStarted)/1000);return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')};
+ const elapsedTicker=setInterval(()=>{elapsedLabel.textContent='Elapsed '+formatElapsed()},1000);
+ try{while(Date.now()-generationStarted<generationLimit){await sleep(1500);result=await api('/api/job/'+job.id);
+ if(result.phase){phaseLabel.textContent=result.phase.name||'Working';const pct=Math.max(5,Math.min(100,Number(result.phase.percent)||5));pctLabel.textContent=pct+'%';fill.style.width=pct+'%';}
+ if(result.log_tail){liveLog.textContent=result.log_tail;liveLog.scrollTop=liveLog.scrollHeight;}
+ if(result.state!=='running')break;}}finally{clearInterval(elapsedTicker);elapsedLabel.textContent='Elapsed '+formatElapsed()}
+ if(!result||result.state==='running')throw Error('Generation exceeded 30 minutes. Job '+job.id+' may still be running on the bridge; avoid starting another generation until it finishes.');msg.replaceChildren();if(result.state==='error')throw Error(result.error||'Generation failed');const valid=!result.issues?.length;msg.append(el('h4','',valid?'Validation passed · '+(result.status||'checked'):'Validation failed · '+result.issues.length+' issue(s)'));if(result.issues?.length)msg.append(el('p','',result.issues.join('\n')));if(result.code){const codebox=el('pre','sai-code',result.code);msg.append(codebox);const actions=el('div','sai-actions'),copy=el('button','sai-btn','Copy Lua');copy.onclick=()=>navigator.clipboard.writeText(result.code);actions.append(copy);if(valid){const apply=el('button','sai-btn primary','Update Lua');apply.onclick=()=>applyCode(result.code);actions.append(apply)}const logs=el('button','sai-btn','Show validation log');logs.onclick=()=>{logs.remove();msg.append(el('pre','sai-code',result.log||'No log'))};actions.append(logs);msg.append(actions)}history.push({prompt,summary:valid?'Generated Lua successfully.':'Validation failed: '+(result.issues||[]).join('; ').slice(0,400)});recordMessage('assistant',(valid?'Validation passed':'Validation failed')+(result.issues?.length?' · '+result.issues.join('; '):''),result.code||'',valid);projectAtSubmit.lastCode=result.code||'';persistCurrent();}
+ catch(err){msg.replaceChildren();msg.append(el('h4','','Generation error'),el('p','',err.message));recordMessage('assistant','Generation error: '+err.message);persistCurrent()}finally{busy=false;document.getElementById('swb-ai-open')?.classList.remove('sai-working');send.disabled=!powerEnabled;updateSendLabel();messages.scrollTop=messages.scrollHeight;if(!modal.hidden)input.focus()}}
+ send.onclick=submit;input.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();submit()}};clear.onclick=()=>{if(busy)return;if(currentProject().messages.length&&!confirm('Start a new conversation in this project?'))return;history=[];currentProject().messages=[];currentProject().history=[];currentProject().lastCode='';persistCurrent();intro();input.focus()};loadProject();input.focus();modal.addEventListener('click',e=>{if(e.target===modal)close.click()});modal.addEventListener('keydown',e=>{if(e.key==='Escape')close.click()});}
+ function enhanceTutorial(){
+  const hub=document.querySelector('.gt-hub-bg .gt-hub-body');
+  if(!hub||hub.querySelector('.sai-ai-guide'))return;
+  const guide=el('div','sai-ai-guide');guide.append(el('b','','✦ ScreenBench AI is available'),
+    el('div','','Your installed '+model+' model can generate Lua, improve an existing script, and answer follow-up requests. Use the AI button in the toolbar. Review generated code before applying it.'));
+  const open=el('button','','Explore ScreenBench AI');open.type='button';open.onclick=()=>{document.querySelector('.gt-hub-bg [data-a="close"]')?.click();setTimeout(openModal,250)};
+  guide.append(open);hub.append(guide);
+ }
+ function detectedNotice(){if(noticeShown)return;try{if(sessionStorage.getItem('swb-ai-detected-once'))return;sessionStorage.setItem('swb-ai-detected-once','1')}catch(e){}noticeShown=true;const backdrop=el('div','sai-backdrop'),box=el('div','sai-window sai-notice');box.append(el('div','sai-pill','LOCAL AI READY'),el('h2','','ScreenBench AI Detected'),el('p','','Model: '+model+'\nYour local AI assistant is available in the top toolbar. Generate new Lua scripts or improve the current project without leaving ScreenBench.'));const actions=el('div','sai-actions'),later=el('button','sai-btn','Continue to ScreenBench'),open=el('button','sai-btn primary','Open ScreenBench AI');later.onclick=()=>backdrop.remove();open.onclick=()=>{backdrop.remove();openModal()};actions.append(later,open);box.append(actions);backdrop.append(box);document.body.append(backdrop)}
+ async function detect(){try{const status=await api('/api/status');if(!status.ready)return;model=status.model;detected=true;let button=document.getElementById('swb-ai-open');if(!button){button=el('button','tbtn','✦ AI');button.id='swb-ai-open';button.type='button';button.title='Open ScreenBench AI';const top=document.querySelector('.top');const find=document.getElementById('findbtn');if(top&&find)top.insertBefore(button,find);else top?.append(button)}button.classList.add('sai-visible');button.onclick=openModal;enhanceTutorial();const guideObserver=new MutationObserver(()=>enhanceTutorial());guideObserver.observe(document.body,{childList:true,subtree:false});
+ // Wait for the existing Getting Started hub or guided lesson to finish before announcing AI.
+ const started=Date.now();const timer=setInterval(()=>{if(!detected){clearInterval(timer);return}const onboarding=document.querySelector('.gt-hub-bg.on,.gt-on,.tr-bg');const splash=document.getElementById('splash');if(!onboarding&&!splash&&Date.now()-started>3200){clearInterval(timer);detectedNotice()}},700);
+ }catch(e){/* No local AI: keep the original UI completely unchanged. */}}
+ setTimeout(detect,2800);
+})();
+</script>
+
+<script>
+// Channel conflict diagnostics (active Lua script only).
+(function(){
+const panel=document.createElement('section');panel.id='channelConflicts';panel.hidden=true;
+const editor=document.getElementById('code');const stage=document.getElementById('stage');stage.insertBefore(panel,stage.firstChild);
+const ignored=new Set();let last='',timer,collapsed=false;
+function scan(code,monitor){
+ const mask=maskOf(code),clean=code.split('').map((c,i)=>mask[i]&&c!=='\n'?' ':c).join('');
+ const aliases=new Map();for(const m of clean.matchAll(/\b([A-Za-z_]\w*)\s*=\s*((?:input\s*\.\s*get|output\s*\.\s*set)(?:Number|Bool))\b(?!\s*\()/g))aliases.set(m[1],m[2].replace(/\s/g,''));
+ const groups=new Map(),used=detectUsed(code);if(monitor.attached){for(let i=1;i<=6;i++)used["input.getNumber"].add(i);for(let i=1;i<=2;i++)used["input.getBool"].add(i);}
+ for(const m of clean.matchAll(/\b((?:input\s*\.\s*get|output\s*\.\s*set)(?:Number|Bool)|[A-Za-z_]\w*)\s*\(\s*(\d+)\s*(?=[,)])/g)){
+  const api=aliases.get(m[1])||m[1].replace(/\s/g,'');if(!/^(input\.get|output\.set)(Number|Bool)$/.test(api))continue;
+  const ch=+m[2];if(ch<1||ch>32)continue;
+  const key=api+':'+ch, start=m.index+m[0].lastIndexOf(m[2]),line=code.slice(0,start).split('\n').length;
+  const before=clean.slice(clean.lastIndexOf('\n',m.index-1)+1,m.index),args=splitArgs(code,mask,clean.indexOf('(',m.index));
+  let label;if(api.startsWith('input')){const a=before.match(/\b([A-Za-z_]\w*)\s*=\s*$/);if(!a)continue;label=a[1];}else{if(!args||args.raw.length<2)continue;label=code.slice(...args.raw[1]).trim();}
+  used[api].add(ch);const row={api,ch,start,end:start+m[2].length,line,label};if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);
+ }
+ const conflicts=[];for(const rows of groups.values()){const first=rows[0],seen=new Set([first.label]);for(const row of rows.slice(1)){if(seen.has(row.label))continue;seen.add(row.label);conflicts.push({first,row,free:Array.from({length:32},(_,i)=>i+1).find(c=>!used[row.api].has(c))});}}
+ if(monitor.attached){const expected={"input.getNumber":["width|screenw|w|resx","height|screenh|h|resy","x|tx|touchx|x1|tx1","y|ty|touchy|y1|ty1","x2|tx2|touchx2","y2|ty2|touchy2"],"input.getBool":["touch|pressed|press|down|touch1|t1|ispressed","touch2|pressed2|press2|down2|t2"]};for(const rows of groups.values())for(const row of rows){const names=expected[row.api];if(!names||row.ch>names.length)continue;if(new RegExp("^(?:"+names[row.ch-1]+")$","i").test(row.label.replace(/_/g,"")))continue;conflicts.push({first:{label:"Monitor reserved",line:0},row,free:Array.from({length:32},(_,i)=>i+1).find(c=>!used[row.api].has(c))});}}return conflicts;
+}
+function detectUsed(code){const d=LG.detectStatic(code);return {'input.getNumber':new Set(d.inN),'input.getBool':new Set(d.inB),'output.setNumber':new Set(d.outN),'output.setBool':new Set(d.outB)};}
+function refresh(){if(typeof LG==='undefined')return;const code=editor.value;const scope=String(LG.activeId)+'|'+(document.querySelector('#projBar .active')?.textContent||'');const monitor=LG.monitorInfo();const sig=scope+'|'+code+'|'+JSON.stringify(monitor)+'|'+LG.touch.enabled;if(sig===last)return;last=sig;
+ const key=({row})=>scope+'|'+row.api+'|'+row.ch+'|'+row.label;
+ const seen=new Set();const rows=scan(code,monitor).filter(r=>{const k=key(r);if(ignored.has(k)||seen.has(k))return false;seen.add(k);return true;});const entries=rows;
+ panel.replaceChildren();panel.hidden=!entries.length;panel.style.setProperty('display',entries.length?'':'none',entries.length?'':'important');if(panel.hidden){collapsed=false;return;}
+ const redraw=()=>{last='';refresh();};const button=(parent,label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b;};
+ const head=document.createElement('div');head.className='cc-head';const title=document.createElement('strong');title.textContent='Channel diagnostics · '+entries.length;head.append(title);button(head,collapsed?'Show':'Minimize',()=>{collapsed=!collapsed;redraw();});panel.append(head);if(collapsed)return;
+ const entry=entries[0],item=document.createElement('div');item.className='cc-item';const desc=document.createElement('div');item.append(desc);const actions=document.createElement('div');actions.className='cc-actions';
+ if(entry.ch){desc.textContent=entry.ch+' overwrites a monitor channel in Logic.';button(actions,'Ignore',()=>{ignored.add(scope+'|logic|'+entry.ch);redraw();});}
+ else{const {first,row,free}=entry;desc.textContent=(row.api.startsWith('input')?'Input':'Output')+' '+(row.api.endsWith('Bool')?'Boolean':'Number')+' '+row.ch+' — '+first.label+' / '+row.label+' · line '+row.line;desc.title=desc.textContent;
+ const fix=button(actions,free?'Assign channel '+free:'No free channel',()=>{if(!free||editor.value!==code){redraw();return;}const updated=code.slice(0,row.start)+free+code.slice(row.end);panel.replaceChildren();panel.hidden=true;panel.style.setProperty('display','none','important');try{historyGroup(()=>{editor.value=updated;onCode(false);});}finally{clearTimeout(tipT);document.getElementById('tiphint').textContent=TIPS[mode];last='';refresh();}});fix.disabled=!free;button(actions,'Ignore',()=>{ignored.add(key(entry));redraw();});}
+ item.append(actions);panel.append(item);
+}
+
+const toggle=document.createElement('button');toggle.className='btn cc-touch';toggle.type='button';document.getElementById('modes').after(toggle);requestAnimationFrame(autoScale);
+function paintTouch(){const on=LG.monitorInfo().attached;toggle.textContent=on?'Touch enabled':'Touch disabled';toggle.setAttribute('aria-pressed',String(on));toggle.disabled=!LG.activeId;toggle.title=on?'Disconnect monitor composite input (video stays connected)':'Connect monitor composite input';}
+toggle.onclick=()=>{if(!LG.setMonitorTouch(!LG.monitorInfo().attached))toggle.title='Cannot connect: composite input is occupied by another source';paintTouch();last='';refresh();};paintTouch();setInterval(paintTouch,150);
+editor.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(refresh,350);});setInterval(refresh,400);
+// Disable touch gestures in tutorial panels; mouse and keyboard navigation remain available.
+for(const type of ['touchstart','touchmove','touchend','touchcancel'])window.addEventListener(type,e=>{if(e.target.closest?.('.tr-bg,.gt-hub-bg,.gt-card,.gt-confirm')){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{capture:true,passive:false});
+// Keep tutorial scrolling isolated from editor wheel/zoom handlers.
+const tutorialScrollers='.tr-stage,.gt-card,.gt-hub,.gt-code pre';
+function fitTutorial(){for(const el of document.querySelectorAll(tutorialScrollers)){if(!el.clientHeight)continue;const fits=el.scrollHeight<=el.clientHeight+2 && el.scrollWidth<=el.clientWidth+2;el.classList.toggle('swb-fits',fits);if(fits){el.scrollTop=0;el.scrollLeft=0;}}}
+setInterval(fitTutorial,100);window.addEventListener('resize',fitTutorial);
+window.addEventListener('wheel',e=>{const target=e.target;const root=target.closest?.('.tr-bg,.gt-hub-bg,.gt-card,.gt-confirm');if(!root)return;fitTutorial();const el=target.closest(tutorialScrollers);e.stopImmediatePropagation();if(!el||el.classList.contains('swb-fits')||e.ctrlKey||e.metaKey){e.preventDefault();return;}if((e.deltaY<0&&el.scrollTop<=0)||(e.deltaY>0&&el.scrollTop+el.clientHeight>=el.scrollHeight-1))e.preventDefault();},{capture:true,passive:false});
+
+})();
+
 </script>
 </body>
 </html>
