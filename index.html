@@ -11252,7 +11252,9 @@ function frame(now){requestAnimationFrame(frame);
   const chain=LG.videoChain(),act=LG.activeId,other=chain.length>0&&!chain.includes(act),vsrc=chain.at(-1);
   const vk=other?vsrc:"";
   if(vk!==vidWas){vidWas=vk;const vn=$("vidnote");vn.hidden=!other;if(other){$("vidname").textContent=LG.scriptName(vsrc);setSel([]);}}
-  const t0=performance.now();SW.setColor(0,0,0,255);SW.clear();ITEMS=[];SEQ=null;
+  const t0=performance.now();SW.setColor(0,0,0,255);SW.clear();SEQ=null;
+  // Preserve the active script hit-test items until drawPass computes the live drag offset.
+  if(!L||(act&&!chain.includes(act))){ITEMS=[];renderMove=null;}
   for(const id of (chain.length?chain:(!act?[null]:[]))){if(id===act&&L)drawPass();else if(id)LG.drawOther(id);else if(L)drawPass();}
   drawMs=performance.now()-t0;perfPush("draw",drawMs);
   if(pendingOp){for(let i=ITEMS.length-1;i>=0;i--)if(ITEMS[i].op===pendingOp){setSel([ITEMS[i].id]);break;}pendingOp=null;}
